@@ -295,7 +295,7 @@ var T = {
     vtFeel: '반말 느낌',
     pnWhy: '베트남어의 공손함은 나와 상대를 부르는 말, ạ·dạ 같은 표현, 부탁하는 방식과 말투가 함께 만들어 내요. 이 가이드에서는 존댓말에 em, 반말에 tôi를 써요.',
     slow: '천천히 듣기', all: '전체',
-    cat_greet: '기본 표현', cat_food: '식당 & 카페', cat_shop: '쇼핑 & 흥정', cat_move: '교통 & 이동', cat_stay: '숙소', cat_spa: '마사지 & 스파', cat_help: '긴급 상황',
+    cat_greet: '기본 표현', cat_food: '식당', cat_cafe: '카페', cat_shop: '쇼핑 & 흥정', cat_move: '교통 & 이동', cat_stay: '숙소', cat_spa: '마사지 & 스파', cat_help: '긴급 상황',
     tonesTitle: '성조 6개 맛보기', tonesDesc: '성조에 따라 소리의 높낮이와 발음이 달라지고, 단어의 뜻도 달라질 수 있어요. 여섯 가지 예를 눌러 비교해 보세요.',
     regionNote: '한글 표기는 발음을 따라 읽기 위한 참고용이며, 베트남어의 성조와 소리를 정확하게 옮기지는 못해요. 지역에 따라 발음이 달라질 수 있으니 음성을 함께 들어 보세요. 이 가이드의 한글 표기는 북부(하노이) 발음을 기준으로 했어요.',
     aTip: 'ạ(아)는 문장 끝에서 공손함을 더하는 표현이에요. 상대와의 관계에 맞춰 사용해 주세요. 예: Em cảm ơn ạ.',
@@ -495,7 +495,7 @@ var T = {
     vtFeel: 'casual feel',
     pnWhy: 'Politeness in Vietnamese comes from the words for “I” and “you”, little words like ạ and dạ, and how you phrase a request. Here formal uses em and casual uses tôi.',
     slow: 'Slow audio', all: 'All',
-    cat_greet: 'Basics', cat_food: 'Eating out', cat_shop: 'Shopping', cat_move: 'Getting around', cat_stay: 'Hotel', cat_spa: 'Massage & spa', cat_help: 'Emergencies',
+    cat_greet: 'Basics', cat_food: 'Restaurants', cat_cafe: 'Cafés', cat_shop: 'Shopping', cat_move: 'Getting around', cat_stay: 'Hotel', cat_spa: 'Massage & spa', cat_help: 'Emergencies',
     tonesTitle: 'Six tones in one syllable', tonesDesc: 'Tones change the pitch and sound of a syllable, and the meaning can change with them. Tap the six examples to compare.',
     regionNote: 'Pronunciation varies by region (Hanoi and Saigon differ), so listen to the audio as well.',
     aTip: 'ạ at the end of a sentence adds politeness; use it to suit who you are talking to, e.g. Em cảm ơn ạ.',
@@ -580,7 +580,7 @@ var T = {
 
 /* ================= content ================= */
 var CATS = [
-  { id: 'greet', emoji: '👋' }, { id: 'food', emoji: '🍜' }, { id: 'shop', emoji: '🛍️' },
+  { id: 'greet', emoji: '👋' }, { id: 'food', emoji: '🍜' }, { id: 'cafe', emoji: '☕' }, { id: 'shop', emoji: '🛍️' },
   { id: 'move', emoji: '🛵' }, { id: 'stay', emoji: '🏨' }, { id: 'spa', emoji: '💆' }, { id: 'help', emoji: '🚨' }
 ];
 
@@ -606,27 +606,27 @@ var PHRASES = [
   { id: 'callstaff', cat: 'greet', ko: ['저기요! (직원을 부를 때)', '저기요!'], en: 'Excuse me! (calling staff)', vi: ['Anh ơi! / Chị ơi!', 'Em ơi!'], pr: ['아잉 어이! / 찌 어이!', '앰 어이!'], k: '저기요 직원 부르기 여기요 call staff waiter', note: { ko: '남자 직원은 Anh ơi(아잉 어이), 여자 직원은 Chị ơi(찌 어이), 나보다 어려 보이면 Em ơi(앰 어이)라고 불러요. 부모님뻘이면 Chú ơi(쭈 어이)·Cô ơi(꼬 어이), 더 나이 드신 분은 Bác ơi(박 어이)라고 해요.', en: 'Call a man “Anh ơi”, a woman “Chị ơi”, and someone younger “Em ơi”. For someone your parents’ age, “Chú ơi” (man) or “Cô ơi” (woman); older still, “Bác ơi”.' } },
   { id: 'whatisthis', cat: 'greet', ko: ['이게 뭐예요?', '이거 뭐야?'], en: 'What is this?', vi: ['Cho em hỏi, cái này là gì?', 'Cái này là gì?'], pr: ['쪼 앰 호이, 까이 나이 라 지?', '까이 나이 라 지?'], k: '뭐예요 무엇 what' },
 
-  { id: 'menu', cat: 'food', ko: ['메뉴판 좀 주세요', '메뉴판 좀 줘'], en: 'Menu, please', vi: ['Cho em xem thực đơn', 'Cho tôi xem thực đơn nhé'], pr: ['쪼 앰 쌤 특 던', '쪼 또이 쌤 특 던 녜'], k: '메뉴 주문 menu order' },
+  { id: 'menu', cat: 'food', also: ['cafe'], ko: ['메뉴판 좀 주세요', '메뉴판 좀 줘'], en: 'Menu, please', vi: ['Cho em xem thực đơn', 'Cho tôi xem thực đơn nhé'], pr: ['쪼 앰 쌤 특 던', '쪼 또이 쌤 특 던 녜'], k: '메뉴 주문 menu order' },
   { id: 'nocilantro', cat: 'food', ko: ['고수를 넣지 말아 주세요', '고수 넣지 마'], en: 'Please leave out the cilantro', vi: ['Đừng cho rau mùi vào món này giúp em nhé.', 'Đừng cho rau mùi nhé.'], pr: ['등 쪼 자우 무이 바오 몬 나이 줍 앰 녜', '등 쪼 자우 무이 녜'], k: '고수 빼 주세요 빼줘 넣지 마 향채 허브 cilantro coriander herb rau mui ngo dung cho', note: { ko: '남부(호치민)에서는 고수를 ngò(응오)라고 해요. bỏ는 문맥과 함께 쓰이는 말에 따라 뜻이 달라질 수 있어서, 재료를 넣지 말아 달라고 할 때는 Đừng cho... 또는 Không cho...를 쓰면 뜻을 분명하게 전할 수 있어요.', en: 'In the south cilantro is “ngò”. The meaning of “bỏ” depends on context, so to ask for an ingredient to be left out, “Đừng cho…” or “Không cho…” is the clearest.' } },
-  { id: 'noice', cat: 'food', ko: ['얼음 빼 주세요', '얼음 빼 줘'], en: 'No ice, please', vi: ['Đừng cho đá giúp em', 'Đừng cho đá nhé'], pr: ['등 쪼 다 줍 앰', '등 쪼 다 녜'], k: '얼음 ice', note: { ko: 'bỏ는 문맥에 따라 뜻이 달라질 수 있어서, 넣지 말아 달라고 할 때는 Đừng cho...가 가장 분명해요. 남부에서는 Đừng bỏ đá nha(등 보 다 냐)라는 말도 자주 들을 수 있어요. 음료를 시킬 때는 Cho em đồ uống không đá nhé(쪼 앰 도 우옹 콩 다 녜, 얼음 없이 주세요)처럼 말해도 돼요.', en: 'Because “bỏ” changes meaning with context, “Đừng cho…” is the clearest way to ask for no ice. In the south you will also hear “Đừng bỏ đá nha”. When ordering a drink you can say “Cho em đồ uống không đá nhé” (no ice, please).' } },
-  { id: 'lesssweet', cat: 'food', ko: ['덜 달게 해 주세요', '덜 달게 해 줘'], en: 'Less sugar, please', vi: ['Cho em ít đường', 'Cho tôi ít đường nhé'], pr: ['쪼 앰 잇 드엉', '쪼 또이 잇 드엉 녜'], k: '설탕 단맛 당도 sugar sweet' },
+  { id: 'noice', cat: 'food', also: ['cafe'], ko: ['얼음 빼 주세요', '얼음 빼 줘'], en: 'No ice, please', vi: ['Đừng cho đá giúp em', 'Đừng cho đá nhé'], pr: ['등 쪼 다 줍 앰', '등 쪼 다 녜'], k: '얼음 ice', note: { ko: 'bỏ는 문맥에 따라 뜻이 달라질 수 있어서, 넣지 말아 달라고 할 때는 Đừng cho...가 가장 분명해요. 남부에서는 Đừng bỏ đá nha(등 보 다 냐)라는 말도 자주 들을 수 있어요. 음료를 시킬 때는 Cho em đồ uống không đá nhé(쪼 앰 도 우옹 콩 다 녜, 얼음 없이 주세요)처럼 말해도 돼요.', en: 'Because “bỏ” changes meaning with context, “Đừng cho…” is the clearest way to ask for no ice. In the south you will also hear “Đừng bỏ đá nha”. When ordering a drink you can say “Cho em đồ uống không đá nhé” (no ice, please).' } },
+  { id: 'lesssweet', cat: 'cafe', ko: ['덜 달게 해 주세요', '덜 달게 해 줘'], en: 'Less sugar, please', vi: ['Cho em ít đường', 'Cho tôi ít đường nhé'], pr: ['쪼 앰 잇 드엉', '쪼 또이 잇 드엉 녜'], k: '설탕 단맛 당도 sugar sweet' },
   { id: 'nospicy', cat: 'food', ko: ['이 음식은 맵지 않게 해 주세요', '이거 안 맵게 해 줘'], en: 'Please make this not spicy', vi: ['Làm món này không cay giúp em nhé.', 'Làm món này không cay nhé.'], pr: ['람 몬 나이 콩 까이 줍 앰 녜', '람 몬 나이 콩 까이 녜'], k: '매운 고추 안 맵게 spicy chili', note: { ko: '고추만 빼 달라고 할 때는 Đừng cho ớt(등 쪼 엇)이라고 해요.', en: 'To ask for no chili only: “Đừng cho ớt”.' } },
-  { id: 'water', cat: 'food', ko: ['물 한 병 주세요', '물 한 병 줘'], en: 'A bottle of water, please', vi: ['Cho em một chai nước', 'Cho tôi một chai nước nhé'], pr: ['쪼 앰 못 짜이 느억', '쪼 또이 못 짜이 느억 녜'], k: '물 생수 water' },
-  { id: 'toilet', cat: 'food', ko: ['화장실이 어디예요?', '화장실 어디야?'], en: 'Where is the restroom?', vi: ['Cho em hỏi, nhà vệ sinh ở đâu?', 'Nhà vệ sinh ở đâu?'], pr: ['쪼 앰 호이, 냐 베 씽 어 더우?', '냐 베 씽 어 더우?'], k: '화장실 toilet restroom wc bathroom' },
-  { id: 'takeaway', cat: 'food', ko: ['포장해 주세요', '포장해 줘'], en: 'To go, please', vi: ['Cho em mang về', 'Cho tôi mang về nhé'], pr: ['쪼 앰 망 베', '쪼 또이 망 베 녜'], k: '포장 테이크아웃 take away takeout' },
+  { id: 'water', cat: 'food', also: ['cafe'], ko: ['물 한 병 주세요', '물 한 병 줘'], en: 'A bottle of water, please', vi: ['Cho em một chai nước', 'Cho tôi một chai nước nhé'], pr: ['쪼 앰 못 짜이 느억', '쪼 또이 못 짜이 느억 녜'], k: '물 생수 water' },
+  { id: 'toilet', cat: 'food', also: ['cafe'], ko: ['화장실이 어디예요?', '화장실 어디야?'], en: 'Where is the restroom?', vi: ['Cho em hỏi, nhà vệ sinh ở đâu?', 'Nhà vệ sinh ở đâu?'], pr: ['쪼 앰 호이, 냐 베 씽 어 더우?', '냐 베 씽 어 더우?'], k: '화장실 toilet restroom wc bathroom' },
+  { id: 'takeaway', cat: 'food', also: ['cafe'], ko: ['포장해 주세요', '포장해 줘'], en: 'To go, please', vi: ['Cho em mang về', 'Cho tôi mang về nhé'], pr: ['쪼 앰 망 베', '쪼 또이 망 베 녜'], k: '포장 테이크아웃 take away takeout' },
   { id: 'delicious', cat: 'food', ko: ['정말 맛있어요!', '진짜 맛있다!'], en: "It's delicious!", vi: ['Món này ngon quá!', 'Ngon thật!'], pr: ['몬 나이 응온 꽈!', '응온 텃!'], k: '맛있 delicious tasty' },
-  { id: 'bill', cat: 'food', ko: ['계산해 주세요', '계산해 줘'], en: 'The bill, please', vi: ['Cho em tính tiền', 'Tính tiền cho tôi nhé'], pr: ['쪼 앰 띤 띠엔', '띤 띠엔 쪼 또이 녜'], k: '계산 계산서 영수증 결제 bill check pay', note: { ko: '북부에서는 Thanh toán(타잉 또안)도 많이 써요', en: 'In the north you will also hear “Thanh toán”' } },
-  { id: 'table', cat: 'food', ko: ['두 명이에요', '두 명이야'], en: 'A table for two, please', vi: ['Cho em bàn hai người', 'Bàn hai người nhé'], pr: ['쪼 앰 반 하이 응으어이', '반 하이 응으어이 녜'], k: '자리 테이블 인원 몇 명 table seat' },
+  { id: 'bill', cat: 'food', also: ['cafe'], ko: ['계산해 주세요', '계산해 줘'], en: 'The bill, please', vi: ['Cho em tính tiền', 'Tính tiền cho tôi nhé'], pr: ['쪼 앰 띤 띠엔', '띤 띠엔 쪼 또이 녜'], k: '계산 계산서 영수증 결제 bill check pay', note: { ko: '북부에서는 Thanh toán(타잉 또안)도 많이 써요', en: 'In the north you will also hear “Thanh toán”' } },
+  { id: 'table', cat: 'food', also: ['cafe'], ko: ['두 명이에요', '두 명이야'], en: 'A table for two, please', vi: ['Cho em bàn hai người', 'Bàn hai người nhé'], pr: ['쪼 앰 반 하이 응으어이', '반 하이 응으어이 녜'], k: '자리 테이블 인원 몇 명 table seat' },
   { id: 'best', cat: 'food', ko: ['뭐가 제일 맛있어요?', '뭐가 제일 맛있어?'], en: "What's your best dish?", vi: ['Món nào ngon nhất ạ?', 'Món nào ngon nhất?'], pr: ['몬 나오 응온 녓 아?', '몬 나오 응온 녓?'], k: '추천 대표 메뉴 recommend best' },
-  { id: 'thisdish', cat: 'food', ko: ['이거 주세요 (메뉴를 가리키며)', '이거 줘'], en: 'This one, please (pointing at the menu)', vi: ['Cho em món này', 'Cho tôi món này nhé'], pr: ['쪼 앰 몬 나이', '쪼 또이 몬 나이 녜'], k: '주문 이거 order this' },
-  { id: 'onemore', cat: 'food', ko: ['하나 더 주세요', '하나 더 줘'], en: 'One more, please', vi: ['Cho em thêm một phần nữa', 'Thêm một phần nữa nhé'], pr: ['쪼 앰 템 못 펀 느어', '템 못 펀 느어 녜'], k: '추가 하나 더 more another', note: { ko: '음식은 phần(펀), 병은 chai(짜이), 캔은 lon(론), 잔은 cốc(꼭, 북부)·ly(리, 남부)로 바꿔 말해요. 예: Cho em thêm một lon nữa(맥주 한 캔 더)', en: 'Swap phần (a dish) for chai (bottle), lon (can) or cốc / ly (glass, north / south): “Cho em thêm một lon nữa” (one more can)' } },
+  { id: 'thisdish', cat: 'food', also: ['cafe'], ko: ['이거 주세요 (메뉴를 가리키며)', '이거 줘'], en: 'This one, please (pointing at the menu)', vi: ['Cho em món này', 'Cho tôi món này nhé'], pr: ['쪼 앰 몬 나이', '쪼 또이 몬 나이 녜'], k: '주문 이거 order this' },
+  { id: 'onemore', cat: 'food', also: ['cafe'], ko: ['하나 더 주세요', '하나 더 줘'], en: 'One more, please', vi: ['Cho em thêm một phần nữa', 'Thêm một phần nữa nhé'], pr: ['쪼 앰 템 못 펀 느어', '템 못 펀 느어 녜'], k: '추가 하나 더 more another', note: { ko: '음식은 phần(펀), 병은 chai(짜이), 캔은 lon(론), 잔은 cốc(꼭, 북부)·ly(리, 남부)로 바꿔 말해요. 예: Cho em thêm một lon nữa(맥주 한 캔 더)', en: 'Swap phần (a dish) for chai (bottle), lon (can) or cốc / ly (glass, north / south): “Cho em thêm một lon nữa” (one more can)' } },
   { id: 'nomsg', cat: 'food', ko: ['MSG 빼 주세요', 'MSG 빼 줘'], en: 'No MSG, please', vi: ['Đừng cho mì chính giúp em', 'Đừng cho mì chính nhé'], pr: ['등 쪼 미 찐 줍 앰', '등 쪼 미 찐 녜'], k: '조미료 msg 미원', note: { ko: '남부(호치민)에서는 MSG를 bột ngọt(봇 응옷)이라고 해요', en: 'In the south MSG is “bột ngọt”' } },
   { id: 'nopeanut', cat: 'food', ko: ['땅콩을 넣지 말아 주세요', '땅콩 넣지 마'], en: 'Please leave out the peanuts', vi: ['Đừng cho lạc vào món này giúp em nhé.', 'Đừng cho lạc nhé.'], pr: ['등 쪼 락 바오 몬 나이 줍 앰 녜', '등 쪼 락 녜'], k: '땅콩 견과 빼 주세요 peanut nut', note: { ko: '남부에서는 땅콩을 đậu phộng(더우 퐁)이라고 해요. 알레르기가 있다면 아래 "땅콩 알레르기가 있어요"를 함께 보여 주세요.', en: 'In the south peanuts are “đậu phộng”. If you are allergic, also show “I am allergic to peanuts” below.' } },
   { id: 'peanutallergy', cat: 'food', ko: ['저는 땅콩 알레르기가 있어요', '나 땅콩 알레르기 있어'], en: 'I am allergic to peanuts', vi: ['Em bị dị ứng với lạc.', 'Tôi bị dị ứng với lạc.'], pr: ['앰 비 지 응 버이 락', '또이 비 지 응 버이 락'], k: '땅콩 알레르기 견과 allergy allergic peanut nut', note: { ko: '남부에서는 Em bị dị ứng với đậu phộng(앰 비 지 응 버이 더우 퐁)이라고 해요.', en: 'In the south: “Em bị dị ứng với đậu phộng”.' } },
   { id: 'isspicy', cat: 'food', ko: ['이거 매워요?', '이거 매워?'], en: 'Is this spicy?', vi: ['Món này có cay không ạ?', 'Món này cay không?'], pr: ['몬 나이 꼬 까이 콩 아?', '몬 나이 까이 콩?'], k: '매워 매운 spicy' },
   { id: 'vegetarian', cat: 'food', ko: ['채식 메뉴 있어요?', '채식 메뉴 있어?'], en: 'Do you have vegetarian dishes?', vi: ['Ở đây có món chay không ạ?', 'Có món chay không?'], pr: ['어 더이 꼬 몬 짜이 콩 아?', '꼬 몬 짜이 콩?'], k: '채식 비건 고기 vegetarian vegan' },
-  { id: 'forhere', cat: 'food', ko: ['먹고 갈게요', '먹고 갈게'], en: 'For here, please', vi: ['Em ăn ở đây', 'Ăn ở đây nhé'], pr: ['앰 안 어 더이', '안 어 더이 녜'], k: '매장 먹고 갈게요 for here eat in' },
-  { id: 'icedcoffee', cat: 'food', ko: ['연유 아이스커피 한 잔 주세요', '연유 아이스커피 하나 줘'], en: 'An iced coffee with condensed milk, please', vi: ['Cho em một cà phê sữa đá', 'Một cà phê sữa đá nhé'], pr: ['쪼 앰 못 까 페 쓰어 다', '못 까 페 쓰어 다 녜'], k: '커피 카페 쓰어다 연유 coffee cafe', note: { ko: '블랙 아이스커피는 cà phê đen đá(까 페 댄 다), 코코넛 커피는 cà phê dừa(까 페 즈어)예요', en: 'Black iced coffee is “cà phê đen đá”; coconut coffee is “cà phê dừa”' } },
+  { id: 'forhere', cat: 'food', also: ['cafe'], ko: ['먹고 갈게요', '먹고 갈게'], en: 'For here, please', vi: ['Em ăn ở đây', 'Ăn ở đây nhé'], pr: ['앰 안 어 더이', '안 어 더이 녜'], k: '매장 먹고 갈게요 for here eat in' },
+  { id: 'icedcoffee', cat: 'cafe', ko: ['연유 아이스커피 한 잔 주세요', '연유 아이스커피 하나 줘'], en: 'An iced coffee with condensed milk, please', vi: ['Cho em một cà phê sữa đá', 'Một cà phê sữa đá nhé'], pr: ['쪼 앰 못 까 페 쓰어 다', '못 까 페 쓰어 다 녜'], k: '커피 카페 쓰어다 연유 coffee cafe', note: { ko: '블랙 아이스커피는 cà phê đen đá(까 페 댄 다), 코코넛 커피는 cà phê dừa(까 페 즈어)예요', en: 'Black iced coffee is “cà phê đen đá”; coconut coffee is “cà phê dừa”' } },
   { id: 'beer', cat: 'food', ko: ['맥주 두 병 주세요', '맥주 두 병 줘'], en: 'Two bottles of beer, please', vi: ['Cho em hai chai bia', 'Hai chai bia nhé'], pr: ['쪼 앰 하이 짜이 비어', '하이 짜이 비어 녜'], k: '맥주 술 병 잔 캔 생맥주 bia hoi beer bottle glass can', note: { ko: '병은 chai(짜이), 캔은 lon(론), 잔은 북부에서 cốc(꼭)·남부에서 ly(리)예요. 캔 두 개는 Cho em hai lon bia(쪼 앰 하이 론 비어), 잔 두 개는 Cho em hai cốc bia(쪼 앰 하이 꼭 비어)라고 해요. 하노이 길거리 생맥주 bia hơi(비어 허이)는 잔으로 시켜요.', en: 'A bottle is chai, a can is lon, and a glass is cốc in the north or ly in the south: “Cho em hai lon bia” (two cans), “Cho em hai cốc bia” (two glasses). Hanoi’s street draft beer, bia hơi, comes by the glass.' } },
   { id: 'cheers', cat: 'food', ko: ['건배!', '건배!'], en: 'Cheers!', vi: ['Một, hai, ba, dô!', 'Một, hai, ba, dô!'], pr: ['못, 하이, 바, 조!', '못, 하이, 바, 조!'], k: '건배 술자리 cheers', note: { ko: '“하나, 둘, 셋, 건배!”라는 뜻으로 다 같이 외쳐요', en: 'It means “One, two, three, cheers!” and everyone shouts it together' } },
   { id: 'spoon', cat: 'food', ko: ['숟가락 좀 주세요', '숟가락 좀 줘'], en: 'A spoon, please', vi: ['Cho em xin cái thìa', 'Cho tôi cái thìa nhé'], pr: ['쪼 앰 씬 까이 티어', '쪼 또이 까이 티어 녜'], k: '숟가락 수저 젓가락 spoon chopsticks', note: { ko: '남부에서는 숟가락을 muỗng(무옹)이라고 해요. 젓가락은 đũa(두어)예요', en: 'In the south a spoon is “muỗng”; chopsticks are “đũa”' } },
@@ -2687,12 +2687,14 @@ function seg(action, items, current) {
   }).join('') + '</div>';
 }
 
-function phraseCard(p) {
+/* catId: the category being browsed. A phrase listed there through `also` is labelled with it, not with its own cat. */
+function phraseCard(p, catId) {
   var i = ti(), vi = p.vi[i];
-  var cat = null; for (var c = 0; c < CATS.length; c++) if (CATS[c].id === p.cat) cat = CATS[c];
+  var shown = typeof catId === 'string' && catId !== 'all' && inCat(p, catId) ? catId : p.cat;
+  var cat = null; for (var c = 0; c < CATS.length; c++) if (CATS[c].id === shown) cat = CATS[c];
   return '<article class="p-4 bg-background-50 rounded-xl border border-background-200 flex flex-col gap-2">' +
     '<div class="flex items-start justify-between gap-3"><div class="min-w-0">' +
-    '<p class="text-[11px] font-semibold text-foreground-400">' + cat.emoji + ' ' + esc(t('cat_' + p.cat)) + '</p>' +
+    '<p class="text-[11px] font-semibold text-foreground-400">' + cat.emoji + ' ' + esc(t('cat_' + shown)) + '</p>' +
     '<p class="text-sm font-bold text-foreground-950 mt-0.5">' + esc(pMeaning(p)) + '</p></div>' + bmBtn('p:' + p.id) + '</div>' +
     '<p class="vi text-lg font-semibold text-accent-400 leading-snug break-words">' + esc(vi) + '</p>' +
     (state.lang === 'ko' ? '<p class="text-xs text-foreground-500">[' + esc(p.pr[i]) + ']' + esc(casualFeel(p)) + '</p>' : '') +
@@ -2792,11 +2794,14 @@ function addressChart() {
       note('ri-information-line text-accent-400', 'adN1') + note('ri-chat-1-line text-accent-400', 'adN2') + note('ri-scales-3-line text-accent-400', 'adN3') + note('ri-map-pin-2-line text-secondary-400', 'adN4') +
     '</div></details>';
 }
+/* A phrase is listed under its own cat and under every category in its optional `also` array
+   (e.g. takeaway shows under both 식당 and 카페). The card label shows the own cat. */
+function inCat(p, id) { return p.cat === id || (p.also && p.also.indexOf(id) >= 0); }
 function viewPhrases() {
-  var list = state.phraseCat === 'all' ? PHRASES : PHRASES.filter(function (p) { return p.cat === state.phraseCat; });
+  var list = state.phraseCat === 'all' ? PHRASES : PHRASES.filter(function (p) { return inCat(p, state.phraseCat); });
   var slowBtn = '<button type="button" data-action="slow" role="switch" aria-checked="' + state.slow + '" class="flex items-center gap-2 text-xs font-semibold text-foreground-500 hover:text-foreground-900 cursor-pointer whitespace-nowrap flex-shrink-0"><span class="switch' + (state.slow ? ' on' : '') + '"></span><span>🐢 ' + esc(t('slow')) + '</span></button>';
   var chips = chip('phrase-cat', 'all', t('all'), state.phraseCat === 'all', PHRASES.length) + CATS.map(function (c) {
-    var n = PHRASES.filter(function (p) { return p.cat === c.id; }).length;
+    var n = PHRASES.filter(function (p) { return inCat(p, c.id); }).length;
     return chip('phrase-cat', c.id, c.emoji + ' ' + t('cat_' + c.id), state.phraseCat === c.id, n);
   }).join('');
   var tones = TONES.map(function (x) {
@@ -2809,7 +2814,7 @@ function viewPhrases() {
     toneBox() +
     '<div class="sm:hidden">' + slowBtn + '</div>' +
     '<div class="flex gap-2 overflow-x-auto custom-scrollbar pb-1 -mx-1 px-1">' + chips + '</div>' +
-    '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + list.map(phraseCard).join('') + '</div></div>' +
+    '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + list.map(function (p) { return phraseCard(p, state.phraseCat); }).join('') + '</div></div>' +
     '<div class="bg-background-100 p-5 rounded-2xl border border-background-200 space-y-4">' +
     cardHead('🎵', 'accent', t('tonesTitle'), t('tonesDesc')) +
     '<div class="grid grid-cols-3 sm:grid-cols-6 gap-2">' + tones + '</div>' +
@@ -3726,7 +3731,7 @@ function searchView(q) {
     gs: gs.length ? box('🎁', t('secGifts'), gs.length, '<div class="grid grid-cols-1 lg:grid-cols-2 gap-4 items-start">' + gs.map(function (g) { return giftCard(g, true); }).join('') + '</div>') : '',
     ss: ss.length ? box('📍', t('secSpots'), ss.length, '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + ss.map(function (x) { return spotCard(x, true); }).join('') + '</div>') : '',
     rs: rs.length ? box('🍲', t('secEats'), rs.length, '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + rs.map(function (x) { return eatCard(x, true); }).join('') + '</div>') : '',
-    ph: ph.length ? box('💬', t('secPhrases'), ph.length, toneSeg() + '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + ph.map(phraseCard).join('') + '</div>') : '',
+    ph: ph.length ? box('💬', t('secPhrases'), ph.length, toneSeg() + '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + ph.map(function (p) { return phraseCard(p); }).join('') + '</div>') : '',
     ds: ds.length ? box('🍜', t('secDishes'), ds.length, '<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">' + ds.map(dishCard).join('') + '</div>') : '',
     ws: ws.length ? box('📖', t('secWords'), ws.length, '<div class="flex flex-wrap gap-2">' + ws.map(wordChip).join('') + '</div>') : '',
     us: us.length ? box('🗣️', t('secUnits'), us.length, '<div class="space-y-2">' + us.map(unitRow).join('') + '</div>') : ''
