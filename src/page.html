@@ -210,7 +210,7 @@ var T = {
     footerTag: '회화 · 환율 계산 · 메뉴판 해독 · 매너와 안전까지 한곳에',
     ft_about: '사이트 소개', ft_privacy: '개인정보처리방침', ft_contact: '문의',
     acct_login: '로그인', acct_title: '로그인', acct_mine: '내 계정', acct_why: '로그인하면 이런 게 좋아요',
-    acct_b1: '북마크·메모·준비물 체크를 휴대폰과 PC에서 같이 써요', acct_b2: '맛집·관광지·체험에 후기를 남기고 다른 여행자의 후기를 볼 수 있어요',
+    acct_b1: '북마크·내 노트·준비물 체크를 휴대폰과 PC에서 같이 써요', acct_b2: '맛집·관광지·체험에 후기를 남기고 다른 여행자의 후기를 볼 수 있어요',
     acct_with_google: 'Google로 로그인', acct_with_kakao: '카카오로 로그인', acct_with_naver: '네이버로 로그인',
     acct_notice: '로그인 서비스에서는 회원 번호만 저장해요. 이름·이메일·전화번호·사진은 저장하지 않고, 닉네임은 "여행자1234"처럼 자동으로 정해 드려요(내 계정에서 바꿀 수 있어요).',
     acct_age: '만 14세 이상이에요 (필수)', acct_ageNeed: '만 14세 이상인지 먼저 체크해 주세요', acct_privacy: '개인정보처리방침',
@@ -218,10 +218,10 @@ var T = {
     acct_nick: '닉네임 (후기에 보여요)', acct_nickSave: '저장', acct_nickSaved: '닉네임을 바꿨어요', acct_nickShort: '닉네임은 2~20자로 적어 주세요',
     acct_nickHint: '다른 사람과 겹치지 않는 2~20자로 정해 주세요', acct_nickOk: '사용할 수 있는 닉네임이에요', acct_nickSame: '지금 쓰고 있는 닉네임이에요',
     acct_nickTaken: '이미 다른 사람이 쓰는 닉네임이에요', acct_nickReserved: '운영자로 오해할 수 있는 닉네임은 쓸 수 없어요',
-    acct_sync: '기기 간 동기화', acct_syncDesc: '북마크, 메모, 준비물 체크, 단어장 기록', acct_syncing: '동기화하는 중…', acct_synced: '동기화됨', acct_syncNow: '지금 동기화',
+    acct_sync: '기기 간 동기화', acct_syncDesc: '북마크, 내 노트(숙소·예약·지출·메모), 준비물 체크, 단어장 기록', acct_syncing: '동기화하는 중…', acct_synced: '동기화됨', acct_syncNow: '지금 동기화',
     acct_logout: '로그아웃', acct_loggedOut: '로그아웃했어요', acct_delete: '회원 탈퇴',
     acct_deleteArmed: '한 번 더 누르면 계정과 내가 쓴 후기, 동기화된 자료가 모두 바로 삭제돼요. 이 기기에 저장된 자료는 그대로 남아요.',
-    acct_deleted: '탈퇴했어요. 그동안 고마웠어요.', acct_welcome: '{name}님, 반가워요! 북마크와 메모를 동기화했어요.',
+    acct_deleted: '탈퇴했어요. 그동안 고마웠어요.', acct_welcome: '{name}님, 반가워요! 북마크와 내 노트를 동기화했어요.',
     acct_cancelled: '로그인을 취소했어요', acct_failed: '로그인하지 못했어요. 잠시 뒤 다시 해 주세요.',
     rv_btn: '후기', rv_count: '후기 {n}', rv_write: '후기 쓰기', rv_editMine: '내 후기 고치기', rv_none: '아직 후기가 없어요. 첫 후기를 남겨 주세요!',
     rv_loginToWrite: '로그인하고 후기 쓰기', rv_placeholder: '다녀온 경험을 알려 주세요 (5~500자). 가격이나 기다린 시간 같은 최신 정보가 특히 도움이 돼요.',
@@ -329,11 +329,23 @@ var T = {
     main: '대표전화 (근무시간 중)', emergency: '사건·사고 긴급전화', afterHours: '근무시간 외 사건·사고 (영사안전콜센터 연결)', phone: '전화', call: '전화 걸기',
     embassySource: '출처: 외교부 해외안전여행 (2026년 10월 확인) ·',
     emPhrasesTitle: '위급할 때 바로 쓰는 말', emPhrasesDesc: '말로 설명하기 어렵다면 이 화면을 보여 주세요.',
-    notesTitle: '내 여행 노트', notesDesc: '숙소 주소를 베트남어로 적어 두면 택시 기사님께 바로 크게 보여줄 수 있어요. 입력한 내용은 이 기기 브라우저에만 저장돼요.',
+    notesTitle: '내 여행 노트', notesDesc: '숙소 주소, 예약, 쓴 돈, 메모를 한곳에 적어 둬요. 입력한 내용은 이 기기 브라우저에 저장돼요.',
     hotelName: '숙소 이름', hotelNamePh: '예: Hoa Mai Hotel', hotelAddr: '숙소 주소 (베트남어 그대로)', hotelAddrPh: '예: 12 Hàng Bạc, Hoàn Kiếm, Hà Nội',
     showDriver: '기사님께 보여주기', needAddr: '숙소 주소를 먼저 입력해 주세요', driverMeaning: '이 주소로 데려다 주세요',
     memo: '메모', memoPh: '예: 공항 픽업 14:30 · 환전 300만 동 · 투어 예약번호 A1234',
     saved: '자동 저장돼요', savedNow: '저장했어요', savedOff: '이 브라우저에서는 저장이 막혀 있어요. 창을 닫으면 사라져요.',
+    nt_hotels: '숙소', nt_plans: '예약·일정', nt_spend: '지출', nt_memos: '메모',
+    nt_copyAll: '전체 복사', nt_nothing: '복사할 내용이 없어요', nt_del: '지우기', nt_delSure: '정말 지울까요?', nt_noDate: '날짜 미정',
+    nt_hotelN: '숙소 {n}', nt_hotelCity: '도시·별명 (선택)', nt_hotelCityPh: '예: 하노이', nt_hotelAdd: '숙소 추가',
+    nt_hotelEmpty: '숙소 주소를 베트남어로 적어 두면 택시 기사님께 바로 크게 보여줄 수 있어요. 도시마다 하나씩 저장해 두세요.', nt_limit_hotels: '숙소는 10곳까지 저장할 수 있어요',
+    nk_flight: '항공', nk_ride: '픽업·이동', nk_stay: '숙소', nk_tour: '투어·체험', nk_other: '기타',
+    nt_planKind: '종류', nt_planTitle: '무엇인가요?', nt_planTitlePh: '예: 인천 → 다낭 항공편', nt_planDate: '날짜', nt_planTime: '시간',
+    nt_planRef: '예약번호 (선택)', nt_planRefPh: '예: A1234', nt_refShort: '예약번호', nt_planNote: '메모 (선택)', nt_planNotePh: '예: 3번 출구에서 기사님 만나기',
+    nt_planAdd: '예약·일정 추가', nt_planEmpty: '항공편, 공항 픽업, 투어 예약을 적어 두면 날짜 순서대로 모아 보여줘요.', nt_limit_plans: '예약·일정은 40개까지 저장할 수 있어요',
+    nt_privacy: '여권번호나 카드번호처럼 민감한 정보는 적지 마세요.',
+    nt_spItem: '항목 (선택)', nt_spItemPh: '예: 쌀국수', nt_spAmt: '금액 (동)', nt_spAmtPh: '예: 50000 (50k도 돼요)', nt_spAdd: '추가', nt_spNeed: '금액을 먼저 입력해 주세요',
+    nt_spTotal: '총 지출', nt_spEmpty: '쓴 돈을 동으로 적으면 원으로 바꿔서 합계를 보여줘요. 50k는 50,000동이에요.', nt_spRateNote: '지금 환율로 계산한 값이에요', nt_limit_spend: '지출은 300건까지 저장할 수 있어요',
+    nt_memoN: '메모 {n}', nt_memoTitle: '제목 (선택)', nt_memoTitlePh: '예: 환전 계획', nt_memoAdd: '메모 추가', nt_memoEmpty: '메모를 추가해 보세요. 제목을 붙여 두면 찾기 쉬워요.', nt_limit_memos: '메모는 20개까지 저장할 수 있어요',
 
     results: '“{q}” 검색 결과 {n}개', secPhrases: '회화', secDishes: '메뉴', secWords: '메뉴판 단어', secTabs: '관련 정보',
     noResults: '검색 결과가 없어요', tryThese: '이런 단어로 찾아보세요', goTab: '탭에서 보기',
@@ -418,7 +430,7 @@ var T = {
     acct_nick: 'Nickname (shown on reviews)', acct_nickSave: 'Save', acct_nickSaved: 'Nickname updated', acct_nickShort: 'Use 2–20 characters',
     acct_nickHint: 'Pick 2–20 characters nobody else is using', acct_nickOk: 'This nickname is available', acct_nickSame: 'This is your current nickname',
     acct_nickTaken: 'Someone else already uses this nickname', acct_nickReserved: 'Names that look like the site’s staff are not allowed',
-    acct_sync: 'Sync across devices', acct_syncDesc: 'Bookmarks, notes, checklist, flashcards', acct_syncing: 'Syncing…', acct_synced: 'Synced', acct_syncNow: 'Sync now',
+    acct_sync: 'Sync across devices', acct_syncDesc: 'Bookmarks, notes (stays, bookings, spending, memos), checklist, flashcards', acct_syncing: 'Syncing…', acct_synced: 'Synced', acct_syncNow: 'Sync now',
     acct_logout: 'Log out', acct_loggedOut: 'Logged out', acct_delete: 'Delete account',
     acct_deleteArmed: 'Tap again to delete your account, your reviews and synced data right away. Data saved on this device stays.',
     acct_deleted: 'Your account has been deleted. Thanks for traveling with us.', acct_welcome: 'Welcome, {name}! Your bookmarks and notes are synced.',
@@ -529,11 +541,23 @@ var T = {
     main: 'Main', emergency: 'Emergency', phone: 'Phone', call: 'Call',
     embassySource: 'Source: MOFA Safe Travel (checked Oct 2026) ·',
     emPhrasesTitle: 'Words for an emergency', emPhrasesDesc: 'If it is hard to explain, show this screen.',
-    notesTitle: 'My travel notes', notesDesc: 'Save your hotel address in Vietnamese to show taxi drivers in large type. Saved only in this browser on this device.',
+    notesTitle: 'My travel notes', notesDesc: 'Keep your stays, bookings, spending and memos in one place. Saved in this browser on this device.',
     hotelName: 'Hotel name', hotelNamePh: 'e.g. Hoa Mai Hotel', hotelAddr: 'Hotel address (in Vietnamese)', hotelAddrPh: 'e.g. 12 Hàng Bạc, Hoàn Kiếm, Hà Nội',
     showDriver: 'Show the driver', needAddr: 'Enter the hotel address first', driverMeaning: 'Please take me to this address',
     memo: 'Memo', memoPh: 'e.g. Airport pickup 14:30 · Changed 3M VND · Tour booking A1234',
     saved: 'Saves automatically', savedNow: 'Saved', savedOff: 'Saving is blocked in this browser. Notes disappear when you close it.',
+    nt_hotels: 'Stays', nt_plans: 'Bookings', nt_spend: 'Spending', nt_memos: 'Memos',
+    nt_copyAll: 'Copy all', nt_nothing: 'Nothing to copy yet', nt_del: 'Delete', nt_delSure: 'Delete?', nt_noDate: 'No date yet',
+    nt_hotelN: 'Stay {n}', nt_hotelCity: 'City or label (optional)', nt_hotelCityPh: 'e.g. Hanoi', nt_hotelAdd: 'Add a stay',
+    nt_hotelEmpty: 'Save the address in Vietnamese to show taxi drivers in large type. Keep one for each city.', nt_limit_hotels: 'You can save up to 10 stays',
+    nk_flight: 'Flight', nk_ride: 'Pickup / ride', nk_stay: 'Stay', nk_tour: 'Tour', nk_other: 'Other',
+    nt_planKind: 'Type', nt_planTitle: 'What is it?', nt_planTitlePh: 'e.g. Incheon → Da Nang flight', nt_planDate: 'Date', nt_planTime: 'Time',
+    nt_planRef: 'Booking no. (optional)', nt_planRefPh: 'e.g. A1234', nt_refShort: 'Booking no.', nt_planNote: 'Note (optional)', nt_planNotePh: 'e.g. Meet the driver at Exit 3',
+    nt_planAdd: 'Add a booking', nt_planEmpty: 'Add flights, airport pickups and tour bookings and they are listed in date order.', nt_limit_plans: 'You can save up to 40 bookings',
+    nt_privacy: 'Do not enter sensitive details such as passport or card numbers.',
+    nt_spItem: 'Item (optional)', nt_spItemPh: 'e.g. Pho', nt_spAmt: 'Amount (VND)', nt_spAmtPh: 'e.g. 50000 (50k works too)', nt_spAdd: 'Add', nt_spNeed: 'Enter an amount first',
+    nt_spTotal: 'Total spent', nt_spEmpty: 'Enter what you spend in dong and get the total in won. 50k means 50,000 dong.', nt_spRateNote: 'worked out at the current rate', nt_limit_spend: 'You can save up to 300 entries',
+    nt_memoN: 'Memo {n}', nt_memoTitle: 'Title (optional)', nt_memoTitlePh: 'e.g. Exchange plan', nt_memoAdd: 'Add a memo', nt_memoEmpty: 'Add a memo. A title makes it easy to find.', nt_limit_memos: 'You can save up to 20 memos',
 
     results: '{n} results for “{q}”', secPhrases: 'Phrases', secDishes: 'Dishes', secWords: 'Menu words', secTabs: 'Related',
     noResults: 'No matches', tryThese: 'Try one of these', goTab: 'Open tab',
@@ -2501,8 +2525,82 @@ var TAB_KEYS = {
   'prep-money': 'ATM 트래블카드 트래블로그 트래블월렛 쏠트래블 SOL트래블 토스뱅크 트래블러스 위비트래블 트래블리 라운지 수수료 카드 결제 달러 환전소 환전 재환전 VPBank TPBank travel card travlog lounge',
   'prep-weather': '날씨 우기 건기 옷차림 태풍 weather rainy season typhoon',
   'prep-check': '준비물 체크리스트 짐 싸기 checklist packing',
-  'prep-notes': '노트 메모 숙소 주소 호텔 note memo hotel address'
+  'prep-notes': '노트 메모 숙소 주소 호텔 예약 일정 항공 픽업 지출 가계부 경비 note memo hotel address booking itinerary expense spending budget'
 };
+
+/* ================= 내 여행 노트 data =================
+   state.trip = { hotels, plans, spend, memos }. It syncs with the account under the key "trip" (the server keeps the
+   same shapes and caps: server/trip.js). The older "notes" key ({ name, addr, memo }) is only read to carry a saved
+   hotel and memo over into the new lists; it is no longer edited. */
+var TRIP_MAX = { hotels: 10, plans: 40, spend: 300, memos: 20 };
+var NOTE_TABS = [
+  { v: 'hotels', ic: 'ri-hotel-line', k: 'nt_hotels' },
+  { v: 'plans', ic: 'ri-ticket-line', k: 'nt_plans' },
+  { v: 'spend', ic: 'ri-wallet-3-line', k: 'nt_spend' },
+  { v: 'memos', ic: 'ri-sticky-note-line', k: 'nt_memos' }
+];
+var PLAN_KINDS = [{ v: 'flight', e: '✈️' }, { v: 'ride', e: '🚕' }, { v: 'stay', e: '🏨' }, { v: 'tour', e: '🎟️' }, { v: 'other', e: '📌' }];
+var newId = function () { return 'n' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); };
+function tripClean(d) {
+  d = d && typeof d === 'object' ? d : {};
+  var s = function (v, n) { return typeof v === 'string' ? v.slice(0, n) : ''; };
+  var day = function (v) { return typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) ? v : ''; };
+  var clock = function (v) { return typeof v === 'string' && /^\d{2}:\d{2}$/.test(v) ? v : ''; };
+  var list = function (key, one) {
+    var seen = {}, out = [];
+    (Array.isArray(d[key]) ? d[key] : []).forEach(function (x) {
+      if (out.length >= TRIP_MAX[key] || !x || typeof x !== 'object') return;
+      var id = typeof x.id === 'string' && /^[A-Za-z0-9_-]{1,24}$/.test(x.id) ? x.id : newId();
+      if (seen[id]) return;
+      seen[id] = 1;
+      var o = one(x); o.id = id; out.push(o);
+    });
+    return out;
+  };
+  return {
+    hotels: list('hotels', function (x) { return { city: s(x.city, 40), name: s(x.name, 120), addr: s(x.addr, 300) }; }),
+    plans: list('plans', function (x) {
+      return { kind: PLAN_KINDS.some(function (k) { return k.v === x.kind; }) ? x.kind : 'other', title: s(x.title, 120), date: day(x.date), time: clock(x.time), ref: s(x.ref, 60), note: s(x.note, 300) };
+    }),
+    spend: list('spend', function (x) { return { date: day(x.date), item: s(x.item, 80), vnd: Math.max(0, Math.min(999999999999, Math.round(Number(x.vnd) || 0))) }; }),
+    memos: list('memos', function (x) { return { title: s(x.title, 80), body: s(x.body, 2000) }; })
+  };
+}
+/* the old single hotel and memo become the first item of each list (fixed ids, so two devices carry them over once) */
+function tripFromNotes(n) {
+  n = n && typeof n === 'object' ? n : {};
+  var tr = { hotels: [], plans: [], spend: [], memos: [] };
+  if (String(n.name || '').trim() || String(n.addr || '').trim()) tr.hotels.push({ id: 'h-legacy', city: '', name: n.name, addr: n.addr });
+  if (String(n.memo || '').trim()) tr.memos.push({ id: 'm-legacy', title: '', body: n.memo });
+  return tripClean(tr);
+}
+/* a saved snapshot (this device or the account): its lists if it has them, else the old notes carried over */
+function tripOf(d) { return d && d.trip && typeof d.trip === 'object' ? tripClean(d.trip) : tripFromNotes(d && d.notes); }
+/* two devices edited: keep every item from both, this device's copy wins for the same id */
+function mergeTrip(a, b) {
+  var out = {};
+  Object.keys(TRIP_MAX).forEach(function (k) {
+    var seen = {}, list = [];
+    a[k].concat(b[k]).forEach(function (it) { if (!seen[it.id]) { seen[it.id] = 1; list.push(it); } });
+    out[k] = list.slice(0, TRIP_MAX[k]);
+  });
+  return out;
+}
+function todayStr() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+/* "2026-12-03" → "12월 3일 (목)" / "Dec 3 (Thu)" */
+function dayLabel(s) {
+  if (!s) return t('nt_noDate');
+  var p = s.split('-'), d = new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+  if (isNaN(d.getTime())) return s;
+  if (state.lang === 'en') return ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][d.getMonth()] + ' ' + d.getDate() + ' (' + ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getDay()] + ')';
+  return (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + ['일', '월', '화', '수', '목', '금', '토'][d.getDay()] + ')';
+}
+/* what people type for an amount: 50000, 50,000, 50.000 or 50k (menus write 50K for 50,000 dong) */
+function parseVnd(s) {
+  var x = String(s || '').trim().toLowerCase().replace(/[\s,]/g, '');
+  var v = /k$/.test(x) ? Math.round(parseFloat(x) * 1000) : parseNum(x);
+  return isFinite(v) && v > 0 ? Math.min(v, 999999999999) : 0;
+}
 
 /* ================= state ================= */
 var TABS = ['exp', 'phrases', 'calc', 'food', 'emergency', 'prep', 'reviews'];
@@ -2544,6 +2642,10 @@ var state = {
   calc: { dir: 'v2k', cur: CUR[store.get('calcCur', 'KRW')] ? store.get('calcCur', 'KRW') : 'KRW', amount: 150000, manual: loadManual(), live: null, status: 'loading' },
   food: { cat: 'all', region: store.get('region', 'north') === 'south' ? 'south' : 'north', sw: store.get('sw', { cilantro: true, ice: false, sugar: false, spicy: false, msg: false, peanut: false }) },
   notes: store.get('notes', { name: '', addr: '', memo: '' }),
+  trip: tripOf({ trip: store.get('trip', null), notes: store.get('notes', null) }),
+  noteTab: (function () { var v = store.get('noteTab', 'hotels'); return NOTE_TABS.some(function (x) { return x.v === v; }) ? v : 'hotels'; })(),
+  noteArm: null, /* "list:id" of the note item whose delete button is armed */
+  noteDraft: { date: '', item: '', amount: '' }, /* the spending form, kept across redraws */
   prep: { checks: (function () { var c = store.get('prepChecks', {}); return c && typeof c === 'object' && !Array.isArray(c) ? c : {}; })(), resetArmed: false },
   deck: {
     cur: null, flipped: false, source: 'all', order: null, resetArmed: false,
@@ -3630,17 +3732,133 @@ function viewEmergency() {
     '<div class="bg-background-100 p-5 rounded-2xl border border-background-200 space-y-3">' + cardHead('🆘', 'primary', t('emPhrasesTitle'), t('emPhrasesDesc')) + toneSeg() + '<div class="grid grid-cols-1 md:grid-cols-2 gap-2">' + help + '</div></div>' +
     '</section>';
 }
-/* 내 여행 노트: hotel name/address (show the driver) and a free memo, saved in this browser */
+/* 내 여행 노트: hotels (show the driver), bookings, spending and memos. Saved in this browser, and in the account when logged in. */
+var NOTE_INPUT = 'w-full px-3 py-2.5 text-sm bg-background-50 border border-background-300 rounded-xl text-foreground-950 placeholder-foreground-400 focus:outline-none focus:border-accent-500 focus:ring-2 focus:ring-accent-500/30 transition';
+var NOTE_ROW = 'rounded-xl border border-background-200 p-3 space-y-2';
+var NOTE_ADD = 'w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-dashed border-background-300 hover:border-accent-500/50 hover:bg-accent-500/10 text-sm font-bold text-foreground-500 hover:text-accent-400 cursor-pointer transition-colors';
+var NOTE_HINT = 'text-xs text-foreground-500 leading-relaxed px-1';
+var NOTE_CHIPS = [10000, 20000, 50000, 100000, 200000, 500000];
+/* one auto-saving field of a list item; the input handler finds the item through data-list / data-id / data-field */
+function noteField(list, id, field, label, value, ph, o) {
+  o = o || {};
+  var cid = 'nf-' + list + '-' + id + '-' + field;
+  var at = ' id="' + cid + '" data-nf data-list="' + list + '" data-id="' + id + '" data-field="' + field + '"';
+  var ctl = o.select ? '<select' + at + ' class="' + NOTE_INPUT + '">' + o.select + '</select>'
+    : o.area ? '<textarea' + at + ' rows="' + (o.rows || 4) + '" maxlength="' + o.max + '" placeholder="' + esc(ph || '') + '" class="' + NOTE_INPUT + ' resize-y">' + esc(value) + '</textarea>'
+    : '<input' + at + ' type="' + (o.type || 'text') + '"' + (o.max ? ' maxlength="' + o.max + '"' : '') + ' autocomplete="off" value="' + esc(value) + '" placeholder="' + esc(ph || '') + '" class="' + (o.vi ? 'vi ' : '') + NOTE_INPUT + '">';
+  return '<div class="space-y-1 min-w-0' + (o.cls ? ' ' + o.cls : '') + '"><label for="' + cid + '" class="block text-[11px] font-bold text-foreground-400">' + esc(label) + '</label>' + ctl + '</div>';
+}
+/* the first tap arms the delete button, the second one deletes (same idea as the flashcard reset) */
+function noteDelBtn(list, id) {
+  var armed = state.noteArm === list + ':' + id;
+  return '<button type="button" data-action="note-del" data-list="' + list + '" data-id="' + id + '" aria-label="' + esc(t(armed ? 'nt_delSure' : 'nt_del')) + '" title="' + esc(t('nt_del')) + '" class="flex items-center gap-1 px-2 py-1 rounded-lg text-xs font-semibold cursor-pointer transition-colors ' +
+    (armed ? 'bg-primary-500/20 text-primary-300 border border-primary-500/40' : 'text-foreground-400 hover:text-foreground-950 hover:bg-background-200') + '"><i class="ri-delete-bin-line text-sm"></i>' + (armed ? esc(t('nt_delSure')) : '') + '</button>';
+}
+function noteRowHead(emoji, text, list, id) {
+  return '<div class="flex items-center gap-2"><p class="text-xs font-bold text-accent-400 flex-1 min-w-0 truncate">' + emoji + ' ' + esc(text) + '</p>' + noteDelBtn(list, id) + '</div>';
+}
+function noteAddBtn(list, key) {
+  return '<button type="button" data-action="note-add" data-value="' + list + '" class="' + NOTE_ADD + '"><i class="ri-add-line text-base"></i>' + esc(t(key)) + '</button>';
+}
+function noteHotels() {
+  var rows = state.trip.hotels.map(function (x, i) {
+    return '<div class="' + NOTE_ROW + '">' + noteRowHead('🏨', tf('nt_hotelN', { n: i + 1 }), 'hotels', x.id) +
+      '<div class="grid grid-cols-[8.5rem_1fr] gap-2">' + noteField('hotels', x.id, 'city', t('nt_hotelCity'), x.city, t('nt_hotelCityPh'), { max: 40 }) + noteField('hotels', x.id, 'name', t('hotelName'), x.name, t('hotelNamePh'), { max: 120 }) + '</div>' +
+      noteField('hotels', x.id, 'addr', t('hotelAddr'), x.addr, t('hotelAddrPh'), { max: 300, vi: true }) +
+      '<div class="flex flex-wrap gap-2 pt-1">' +
+      '<button type="button" data-action="show-address" data-id="' + x.id + '" class="flex-1 min-w-[10rem] flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-accent-500 hover:bg-accent-400 text-background-50 text-sm font-bold cursor-pointer transition-colors"><i class="ri-taxi-line text-base"></i>' + esc(t('showDriver')) + '</button>' +
+      '<button type="button" data-action="copy" data-text="' + esc(x.addr) + '" class="flex items-center gap-1.5 px-3 py-2.5 rounded-xl bg-background-100 hover:bg-background-200 border border-background-200 text-xs font-semibold text-foreground-500 hover:text-foreground-900 cursor-pointer transition-colors"><i class="ri-file-copy-line text-sm"></i>' + esc(t('copyAddr')) + '</button></div></div>';
+  }).join('');
+  return (rows || '<p class="' + NOTE_HINT + '">' + esc(t('nt_hotelEmpty')) + '</p>') + noteAddBtn('hotels', 'nt_hotelAdd');
+}
+function notePlans() {
+  var cmp = function (a, b) { return a < b ? -1 : a > b ? 1 : 0; };
+  var rows = state.trip.plans.slice().sort(function (a, b) {
+    return cmp(a.date || '9999', b.date || '9999') || cmp(a.time || '99:99', b.time || '99:99');
+  }).map(function (x) {
+    var kinds = PLAN_KINDS.map(function (k) { return '<option value="' + k.v + '"' + (k.v === x.kind ? ' selected' : '') + '>' + k.e + ' ' + esc(t('nk_' + k.v)) + '</option>'; }).join('');
+    var em = ''; PLAN_KINDS.forEach(function (k) { if (k.v === x.kind) em = k.e; });
+    return '<div class="' + NOTE_ROW + '">' + noteRowHead(em, dayLabel(x.date) + (x.time ? ' ' + x.time : ''), 'plans', x.id) +
+      noteField('plans', x.id, 'title', t('nt_planTitle'), x.title, t('nt_planTitlePh'), { max: 120 }) +
+      '<div class="grid grid-cols-[8.5rem_1fr] gap-2">' + noteField('plans', x.id, 'kind', t('nt_planKind'), x.kind, '', { select: kinds }) + noteField('plans', x.id, 'date', t('nt_planDate'), x.date, '', { type: 'date' }) + '</div>' +
+      '<div class="grid grid-cols-[8.5rem_1fr] gap-2">' + noteField('plans', x.id, 'time', t('nt_planTime'), x.time, '', { type: 'time' }) + noteField('plans', x.id, 'ref', t('nt_planRef'), x.ref, t('nt_planRefPh'), { max: 60 }) + '</div>' +
+      noteField('plans', x.id, 'note', t('nt_planNote'), x.note, t('nt_planNotePh'), { max: 300 }) + '</div>';
+  }).join('');
+  return (rows || '<p class="' + NOTE_HINT + '">' + esc(t('nt_planEmpty')) + '</p>') + noteAddBtn('plans', 'nt_planAdd') +
+    '<p class="text-[11px] text-foreground-400 flex items-start gap-1.5"><i class="ri-information-line text-accent-400 mt-px"></i><span>' + esc(t('nt_privacy')) + '</span></p>';
+}
+var krwSpan = function (vnd) { return '<span data-krw="' + vnd + '" class="tabular">' + fmt(vnd * effRate() / 1000) + t('unitK') + '</span>'; };
+function noteSpend() {
+  var sp = state.trip.spend, dr = state.noteDraft, total = 0, days = {}, keys = [];
+  sp.forEach(function (x) { total += x.vnd; });
+  /* newest day first; inside a day the latest entry first */
+  sp.slice().reverse().forEach(function (x) { var k = x.date || ''; if (!days[k]) { days[k] = []; keys.push(k); } days[k].push(x); });
+  keys.sort(function (a, b) { return a === b ? 0 : !a ? 1 : !b ? -1 : a < b ? 1 : -1; });
+  var amt = parseVnd(dr.amount);
+  var form = '<div class="' + NOTE_ROW + '">' +
+    '<div class="grid grid-cols-2 gap-2">' +
+    '<div class="col-span-2 space-y-1"><label for="note-sp-item" class="block text-[11px] font-bold text-foreground-400">' + esc(t('nt_spItem')) + '</label><input id="note-sp-item" type="text" maxlength="80" autocomplete="off" value="' + esc(dr.item) + '" placeholder="' + esc(t('nt_spItemPh')) + '" class="' + NOTE_INPUT + '"></div>' +
+    '<div class="col-span-2 sm:col-span-1 space-y-1"><label for="note-sp-amt" class="block text-[11px] font-bold text-foreground-400">' + esc(t('nt_spAmt')) + '</label><input id="note-sp-amt" type="text" inputmode="numeric" autocomplete="off" value="' + esc(dr.amount) + '" placeholder="' + esc(t('nt_spAmtPh')) + '" class="tabular ' + NOTE_INPUT + '"></div>' +
+    '<div class="col-span-2 sm:col-span-1 space-y-1"><label for="note-sp-date" class="block text-[11px] font-bold text-foreground-400">' + esc(t('nt_planDate')) + '</label><input id="note-sp-date" type="date" value="' + esc(dr.date || todayStr()) + '" class="' + NOTE_INPUT + '"></div></div>' +
+    '<div class="flex flex-wrap gap-1.5">' + NOTE_CHIPS.map(function (c) {
+      return '<button type="button" data-action="spend-chip" data-value="' + c + '" class="px-2 py-1 rounded-full text-[11px] font-semibold border border-background-200 bg-background-50 text-foreground-500 hover:text-foreground-900 cursor-pointer transition-colors tabular">' + (c / 1000) + 'k</button>';
+    }).join('') + '</div>' +
+    '<div class="flex items-center gap-3"><p id="note-sp-prev" class="flex-1 min-w-0 text-xs text-foreground-500 tabular" aria-live="polite">' + (amt ? fmt(amt) + t('unitV') + ' ≈ ' + fmt(amt * effRate() / 1000) + t('unitK') : '') + '</p>' +
+    '<button type="button" data-action="spend-add" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent-500 hover:bg-accent-400 text-background-50 text-sm font-bold cursor-pointer transition-colors"><i class="ri-add-line text-base"></i>' + esc(t('nt_spAdd')) + '</button></div></div>';
+  var head = sp.length ? '<div class="rounded-xl bg-accent-500/10 border border-accent-500/30 p-3 flex items-baseline justify-between gap-3 flex-wrap">' +
+    '<span class="text-xs font-bold text-accent-400">' + esc(t('nt_spTotal')) + '</span>' +
+    '<span class="text-right"><span class="block text-lg font-extrabold text-foreground-950 tabular">' + fmt(total) + esc(t('unitV')) + '</span><span class="block text-xs text-foreground-500">≈ ' + krwSpan(total) + '</span></span></div>' : '';
+  var list = keys.map(function (k) {
+    var sub = 0; days[k].forEach(function (x) { sub += x.vnd; });
+    return '<div class="space-y-1"><p class="flex items-baseline justify-between gap-2 text-xs font-bold text-foreground-400 px-1"><span>' + esc(dayLabel(k)) + '</span><span class="tabular font-semibold">' + fmt(sub) + esc(t('unitV')) + ' · ' + krwSpan(sub) + '</span></p>' +
+      days[k].map(function (x) {
+        return '<div class="flex items-center gap-2 rounded-xl border border-background-200 px-3 py-2"><span class="flex-1 min-w-0 text-sm text-foreground-950 truncate">' + esc(x.item || '—') + '</span>' +
+          '<span class="text-right flex-shrink-0"><span class="block text-sm font-bold text-foreground-950 tabular">' + fmt(x.vnd) + esc(t('unitV')) + '</span><span class="block text-[11px] text-foreground-500">≈ ' + krwSpan(x.vnd) + '</span></span>' +
+          '<button type="button" data-action="spend-del" data-id="' + x.id + '" aria-label="' + esc(t('nt_del')) + '" title="' + esc(t('nt_del')) + '" class="p-1.5 rounded-md text-foreground-400 hover:text-foreground-950 hover:bg-background-200 cursor-pointer transition-colors flex-shrink-0"><i class="ri-delete-bin-line"></i></button></div>';
+      }).join('') + '</div>';
+  }).join('');
+  return form + head + (list || '<p class="' + NOTE_HINT + '">' + esc(t('nt_spEmpty')) + '</p>') +
+    '<p class="text-[11px] text-foreground-400">' + esc(tf('rateLine', { r: round2(effRate()).toString() })) + ' · ' + esc(t('nt_spRateNote')) + '</p>';
+}
+function noteMemos() {
+  var rows = state.trip.memos.map(function (x, i) {
+    return '<div class="' + NOTE_ROW + '">' + noteRowHead('📝', tf('nt_memoN', { n: i + 1 }), 'memos', x.id) +
+      noteField('memos', x.id, 'title', t('nt_memoTitle'), x.title, t('nt_memoTitlePh'), { max: 80 }) +
+      noteField('memos', x.id, 'body', t('memo'), x.body, t('memoPh'), { area: true, rows: 4, max: 2000 }) + '</div>';
+  }).join('');
+  return (rows || '<p class="' + NOTE_HINT + '">' + esc(t('nt_memoEmpty')) + '</p>') + noteAddBtn('memos', 'nt_memoAdd');
+}
 function notesCard() {
-  var n = state.notes;
-  var inputCls = 'w-full px-3 py-2.5 text-sm bg-background-50 border border-background-300 rounded-xl text-foreground-950 placeholder-foreground-400 focus:outline-none focus:border-accent-500 focus:ring-2 focus:ring-accent-500/30 transition';
+  var tabs = NOTE_TABS.map(function (it) {
+    var on = state.noteTab === it.v, n = state.trip[it.v].length;
+    return '<button type="button" data-action="note-tab" data-value="' + it.v + '" aria-pressed="' + on + '" class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold text-center leading-tight cursor-pointer transition-colors border ' +
+      (on ? 'bg-accent-500/15 text-accent-400 border-accent-500/40' : 'text-foreground-500 hover:text-foreground-900 border-transparent') + '"><i class="' + it.ic + ' text-base"></i><span class="flex flex-wrap items-center justify-center gap-1">' + esc(t(it.k)) +
+      (n ? ' <span class="tabular text-[10px] font-semibold px-1.5 py-px rounded-full ' + (on ? 'bg-accent-500/20' : 'bg-background-200 text-foreground-500') + '">' + n + '</span>' : '') + '</span></button>';
+  }).join('');
+  var body = { hotels: noteHotels, plans: notePlans, spend: noteSpend, memos: noteMemos }[state.noteTab]();
   return '<div id="notes" class="bg-background-100 p-5 rounded-2xl border border-background-200 space-y-4">' + cardHead('📝', 'accent', t('notesTitle'), t('notesDesc')) +
-    '<div class="grid grid-cols-1 md:grid-cols-2 gap-4">' +
-    '<div class="space-y-2"><label for="note-name" class="block text-xs font-bold text-foreground-400">' + esc(t('hotelName')) + '</label><input id="note-name" type="text" autocomplete="off" value="' + esc(n.name) + '" placeholder="' + esc(t('hotelNamePh')) + '" class="' + inputCls + '">' +
-    '<label for="note-addr" class="block text-xs font-bold text-foreground-400 pt-1">' + esc(t('hotelAddr')) + '</label><input id="note-addr" type="text" autocomplete="off" value="' + esc(n.addr) + '" placeholder="' + esc(t('hotelAddrPh')) + '" class="vi ' + inputCls + '">' +
-    '<button type="button" data-action="show-address" class="w-full mt-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-accent-500 hover:bg-accent-400 text-background-50 text-sm font-bold cursor-pointer transition-colors"><i class="ri-taxi-line text-base"></i>' + esc(t('showDriver')) + '</button></div>' +
-    '<div class="space-y-2"><label for="note-memo" class="block text-xs font-bold text-foreground-400">' + esc(t('memo')) + '</label><textarea id="note-memo" rows="4" placeholder="' + esc(t('memoPh')) + '" class="' + inputCls + ' resize-y">' + esc(n.memo) + '</textarea>' +
-    '<p id="note-status" class="text-[11px] text-foreground-400 flex items-center gap-1"><i class="ri-check-line"></i><span>' + esc(store.ok ? t('saved') : t('savedOff')) + '</span></p></div></div></div>';
+    '<div class="grid grid-cols-4 gap-1 p-1 rounded-2xl bg-background-50 border border-background-200" role="group" aria-label="' + esc(t('notesTitle')) + '">' + tabs + '</div>' +
+    '<div class="space-y-3">' + body + '</div>' +
+    '<div class="flex items-center justify-between gap-3 pt-1">' +
+    '<p id="note-status" class="text-[11px] text-foreground-400 flex items-center gap-1"><i class="ri-check-line"></i><span>' + esc(store.ok ? t('saved') : t('savedOff')) + '</span></p>' +
+    '<button type="button" data-action="note-copy-all" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-background-50 hover:bg-background-200 text-foreground-500 hover:text-foreground-900 border border-background-200 text-xs font-semibold cursor-pointer transition-colors"><i class="ri-file-copy-line text-sm"></i>' + esc(t('nt_copyAll')) + '</button></div></div>';
+}
+/* every list as plain text, for pasting into a message or a notes app */
+function noteAllText() {
+  var tr = state.trip, out = [], unit = t('unitV'), won = function (v) { return fmt(v * effRate() / 1000) + t('unitK'); };
+  var part = function (key, lines) { if (lines.length) { if (out.length) out.push(''); out.push('[' + t(key) + ']'); lines.forEach(function (l) { out.push(l); }); } };
+  var hl = []; tr.hotels.forEach(function (x) { hl.push([x.city, x.name].filter(Boolean).join(' · ') || t('nt_hotels')); if (x.addr) hl.push(x.addr); });
+  part('nt_hotels', hl);
+  part('nt_plans', tr.plans.slice().sort(function (a, b) { return ((a.date || '9999') + (a.time || '99:99')) < ((b.date || '9999') + (b.time || '99:99')) ? -1 : 1; }).map(function (x) {
+    var kind = ''; PLAN_KINDS.forEach(function (k) { if (k.v === x.kind) kind = k.e + ' ' + t('nk_' + x.kind); });
+    return [x.date ? dayLabel(x.date) + (x.time ? ' ' + x.time : '') : '', kind, x.title, x.ref ? t('nt_refShort') + ' ' + x.ref : '', x.note].filter(Boolean).join(' · ');
+  }));
+  var total = 0, sl = tr.spend.map(function (x) { total += x.vnd; return [x.date ? dayLabel(x.date) : '', x.item, fmt(x.vnd) + unit].filter(Boolean).join(' · '); });
+  if (sl.length) sl.push(t('nt_spTotal') + ' ' + fmt(total) + unit + ' (≈ ' + won(total) + ')');
+  part('nt_spend', sl);
+  var ml = []; tr.memos.forEach(function (x) { if (x.title) ml.push(x.title); if (x.body) ml.push(x.body); });
+  part('nt_memos', ml);
+  return out.join('\n');
 }
 
 function searchView(q) {
@@ -4048,6 +4266,65 @@ function deckFlip() {
   state.deck.flipped = !state.deck.flipped; f.classList.toggle('is-flipped', state.deck.flipped);
 }
 
+/* ================= 내 여행 노트 actions ================= */
+var noteTimer = null;
+function noteFind(list, id) {
+  var found = null;
+  (state.trip[list] || []).forEach(function (x) { if (x.id === id) found = x; });
+  return found;
+}
+/* redraw only the notes card (the page keeps its scroll position); focus: selector to focus afterwards */
+function noteRerender(focus) {
+  var el = $('#notes'); if (!el) return;
+  var tmp = document.createElement('div'); tmp.innerHTML = notesCard();
+  var fresh = tmp.firstChild; el.replaceWith(fresh); hydrate(fresh);
+  if (focus) { var f = $(focus); if (f) f.focus(); }
+}
+function noteSaved() {
+  store.set('trip', state.trip);
+  clearTimeout(noteTimer);
+  noteTimer = setTimeout(function () { var s = $('#note-status span'); if (s) s.textContent = store.ok ? t('savedNow') : t('savedOff'); }, 250);
+}
+function noteEdit(el) {
+  var it = noteFind(el.getAttribute('data-list'), el.getAttribute('data-id')), f = el.getAttribute('data-field');
+  if (!it || !(f in it) || f === 'id') return;
+  it[f] = el.value; noteSaved();
+}
+function noteAdd(list) {
+  var rows = state.trip[list];
+  if (!rows || list === 'spend') return;
+  if (rows.length >= TRIP_MAX[list]) { toast(t('nt_limit_' + list), 'ri-information-line'); return; }
+  var id = newId(), first = 'title';
+  if (list === 'hotels') { rows.push({ id: id, city: '', name: '', addr: '' }); first = 'city'; }
+  else if (list === 'plans') rows.push({ id: id, kind: 'flight', title: '', date: '', time: '', ref: '', note: '' });
+  else rows.push({ id: id, title: '', body: '' });
+  state.noteArm = null; noteSaved(); noteRerender('#nf-' + list + '-' + id + '-' + first);
+}
+function noteDelete(list, id) {
+  var key = list + ':' + id;
+  if (state.noteArm !== key) { state.noteArm = key; noteRerender(); return; }
+  state.noteArm = null;
+  state.trip[list] = state.trip[list].filter(function (x) { return x.id !== id; });
+  noteSaved(); noteRerender();
+}
+function spendAdd() {
+  var dr = state.noteDraft, vnd = parseVnd(dr.amount);
+  if (!vnd) { toast(t('nt_spNeed'), 'ri-information-line'); var a = $('#note-sp-amt'); if (a) a.focus(); return; }
+  if (state.trip.spend.length >= TRIP_MAX.spend) { toast(t('nt_limit_spend'), 'ri-information-line'); return; }
+  state.trip.spend.push({ id: newId(), date: dr.date || todayStr(), item: dr.item.trim().slice(0, 80), vnd: vnd });
+  dr.item = ''; dr.amount = '';
+  noteSaved(); noteRerender('#note-sp-item');
+}
+/* the amount box shows thousands commas while typing; a trailing k (50k) is kept as typed */
+function spendAmountInput(el) {
+  var raw = el.value, n = parseVnd(raw);
+  if (!/k\s*$/i.test(raw)) { n = Math.min(parseNum(raw), 999999999999); el.value = n ? fmt(n) : ''; }
+  state.noteDraft.amount = el.value; spendPreview(n);
+}
+function spendPreview(n) {
+  var p = $('#note-sp-prev'); if (p) p.textContent = n ? fmt(n) + t('unitV') + ' ≈ ' + fmt(n * effRate() / 1000) + t('unitK') : '';
+}
+
 /* ================= events ================= */
 if (APP) document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
@@ -4133,8 +4410,16 @@ document.addEventListener('click', function (e) {
     case 'big-order': var o = orderSentence(); if (o) openModal('big', { label: t('showStaff'), vi: o.vi, meaning: o.meaning }); break;
     case 'big': openModal('big', { label: t('emPhrasesDesc'), vi: el.getAttribute('data-vi'), meaning: el.getAttribute('data-meaning') }); break;
     case 'show-address':
-      if (!state.notes.addr.trim()) { toast(t('needAddr'), 'ri-information-line'); var na = $('#note-addr'); if (na) na.focus(); break; }
-      openModal('big', { label: t('showDriver'), title: 'Làm ơn chở tôi đến địa chỉ này:', vi: state.notes.addr, sub: state.notes.name, meaning: t('driverMeaning'), speak: 'Làm ơn chở tôi đến địa chỉ này. ' + state.notes.addr }); break;
+      var hot = noteFind('hotels', el.getAttribute('data-id'));
+      if (!hot || !hot.addr.trim()) { toast(t('needAddr'), 'ri-information-line'); var na = hot ? $('#nf-hotels-' + hot.id + '-addr') : null; if (na) na.focus(); break; }
+      openModal('big', { label: t('showDriver'), title: 'Làm ơn chở tôi đến địa chỉ này:', vi: hot.addr, sub: hot.name || hot.city, meaning: t('driverMeaning'), speak: 'Làm ơn chở tôi đến địa chỉ này. ' + hot.addr }); break;
+    case 'note-tab': if (state.noteTab !== v) { state.noteTab = v; state.noteArm = null; store.set('noteTab', v); noteRerender(); } break;
+    case 'note-add': noteAdd(v); break;
+    case 'note-del': noteDelete(el.getAttribute('data-list'), el.getAttribute('data-id')); break;
+    case 'spend-add': spendAdd(); break;
+    case 'spend-chip': state.noteDraft.amount = fmt(Number(v)); var sa = $('#note-sp-amt'); if (sa) { sa.value = state.noteDraft.amount; sa.focus(); } spendPreview(Number(v)); break;
+    case 'spend-del': var sid = el.getAttribute('data-id'); state.trip.spend = state.trip.spend.filter(function (x) { return x.id !== sid; }); noteSaved(); noteRerender(); break;
+    case 'note-copy-all': var all = noteAllText(); if (all) copyText(all); else toast(t('nt_nothing'), 'ri-information-line'); break;
     case 'clear-search': state.query = ''; $('#search').value = ''; updateSearchClear(); applyStatic(); renderMain(); $('#search').focus(); break;
     case 'suggest': state.query = v; $('#search').value = v; updateSearchClear(); renderMain(); break;
     case 'card-flip': deckFlip(); break;
@@ -4171,7 +4456,6 @@ document.addEventListener('click', function (e) {
   }
 });
 
-var noteTimer = null;
 document.addEventListener('input', function (e) {
   var id = e.target.id;
   if (id === 'review-body' && modal && modal.type === 'reviews') { modal.data.body = e.target.value; modal.data.touched = true; var rc = $('#review-count'); if (rc) rc.textContent = e.target.value.length + ' / 500'; return; }
@@ -4184,6 +4468,10 @@ document.addEventListener('input', function (e) {
   }
   if (id === 'cm-body' && modal && modal.type === 'story') { modal.data.cmBody = e.target.value; return; }
   if (id === 'pp-search' && modal && modal.type === 'place-pick') { modal.data.q = e.target.value; var pl = $('#pp-list'); if (pl) { pl.innerHTML = placePickList(); hydrate(pl); } return; }
+  if (e.target.hasAttribute && e.target.hasAttribute('data-nf')) { noteEdit(e.target); return; }
+  if (id === 'note-sp-item') { state.noteDraft.item = e.target.value; return; }
+  if (id === 'note-sp-amt') { spendAmountInput(e.target); return; }
+  if (id === 'note-sp-date') { state.noteDraft.date = e.target.value; return; }
   if (id === 'search') {
     state.query = e.target.value.trim(); updateSearchClear(); applyStatic(); renderMain();
   } else if (id === 'calc-input') {
@@ -4193,10 +4481,6 @@ document.addEventListener('input', function (e) {
     /* won is quoted with decimals (52,35 or 52.35); the others in whole dong, where commas group thousands */
     var raw = String(e.target.value), r = parseFloat(state.calc.cur === 'KRW' ? raw.replace(',', '.') : raw.replace(/,/g, ''));
     if (r > 0 && r < 10000000) { state.calc.manual[state.calc.cur] = r; store.set('rateManual', state.calc.manual); updateRateUI(); }
-  } else if (id === 'note-name' || id === 'note-addr' || id === 'note-memo') {
-    state.notes[id.replace('note-', '')] = e.target.value; store.set('notes', state.notes);
-    clearTimeout(noteTimer);
-    noteTimer = setTimeout(function () { var s = $('#note-status span'); if (s) s.textContent = store.ok ? t('savedNow') : t('savedOff'); }, 250);
   }
 });
 document.addEventListener('toggle', function (e) {
@@ -4206,6 +4490,7 @@ document.addEventListener('toggle', function (e) {
 document.addEventListener('change', function (e) {
   var fid = e.target.id, pre = fid === 'st-files' && modal && modal.type === 'story-edit' ? 'st' : fid === 'rv-files' && modal && modal.type === 'reviews' ? 'rv' : '';
   if (pre) { addPhotos(modal.data, pre, Array.prototype.slice.call(e.target.files || [])); e.target.value = ''; }
+  if (e.target.hasAttribute && e.target.hasAttribute('data-nf') && e.target.getAttribute('data-list') === 'plans' && /^(kind|date|time)$/.test(e.target.getAttribute('data-field'))) noteRerender(); /* re-sort by date */
   if (fid === 'calc-cur' && CUR[e.target.value]) {
     state.calc.cur = e.target.value; store.set('calcCur', state.calc.cur);
     if (state.calc.dir === 'k2v') state.calc.amount = curNow().start;
@@ -4726,7 +5011,7 @@ function drawHeroSoon() {
    Talks to the Cloudflare Pages Functions under /api (functions/ in the repo). If /api is missing or no login is
    configured yet (local file, Claude page), everything here stays hidden and the site works as before. */
 var auth = { providers: [], user: null, syncing: false, pushTimer: 0, lastPull: 0, lastSync: 0, applying: false, counts: {}, asked: {}, countTimer: 0, deleteArmed: false };
-var SYNC_KEYS = { bookmarks: 1, notes: 1, prepChecks: 1, deckMarks: 1 };
+var SYNC_KEYS = { bookmarks: 1, notes: 1, trip: 1, prepChecks: 1, deckMarks: 1 };
 var PROVIDER_STYLE = {
   kakao: { cls: 'bg-[#FEE500] text-[#191919] hover:brightness-95 border-[#FEE500]', icon: 'ri-kakao-talk-fill' },
   naver: { cls: 'bg-[#03C75A] text-white hover:brightness-95 border-[#03C75A]', icon: '' },
@@ -4754,7 +5039,7 @@ function renderAcctBtn() {
   b.innerHTML = '<i class="' + (auth.user ? 'ri-user-3-fill text-accent-400' : 'ri-user-3-line') + ' text-lg"></i><span id="acct-label" class="hidden sm:inline truncate">' + esc(label) + '</span>';
   hydrate(b);
 }
-/* sync: the account keeps bookmarks, notes, checklist and flashcard marks; "dirty" = changed here since the last sync */
+/* sync: the account keeps bookmarks, notes (the old `notes` and the new `trip` lists), checklist and flashcard marks; "dirty" = changed here since the last sync */
 store.onSet = function (k) {
   if (!SYNC_KEYS[k] || auth.applying) return;
   store.set('syncDirty', true);
@@ -4762,7 +5047,7 @@ store.onSet = function (k) {
 };
 function localSnapshot() {
   var n = state.notes || {};
-  return { bookmarks: state.bookmarks.slice(), notes: { name: n.name || '', addr: n.addr || '', memo: n.memo || '' }, prepChecks: state.prep.checks || {}, deckMarks: state.deck.marks || {} };
+  return { bookmarks: state.bookmarks.slice(), notes: { name: n.name || '', addr: n.addr || '', memo: n.memo || '' }, trip: tripClean(state.trip), prepChecks: state.prep.checks || {}, deckMarks: state.deck.marks || {} };
 }
 function mergeData(local, server) {
   var bm = (server.bookmarks || []).slice();
@@ -4774,17 +5059,18 @@ function mergeData(local, server) {
   for (k in local.prepChecks) pc[k] = local.prepChecks[k];
   for (k in server.deckMarks || {}) dm[k] = server.deckMarks[k];
   for (k in local.deckMarks) dm[k] = local.deckMarks[k];
-  return { bookmarks: bm, notes: notes, prepChecks: pc, deckMarks: dm };
+  return { bookmarks: bm, notes: notes, trip: mergeTrip(tripOf(local), tripOf(server)), prepChecks: pc, deckMarks: dm };
 }
 function applyData(d) {
   auth.applying = true;
   state.bookmarks = (d.bookmarks || []).slice();
   state.notes = { name: (d.notes || {}).name || '', addr: (d.notes || {}).addr || '', memo: (d.notes || {}).memo || '' };
+  state.trip = tripOf(d);
   state.prep.checks = d.prepChecks || {}; state.deck.marks = d.deckMarks || {};
-  store.set('bookmarks', state.bookmarks); store.set('notes', state.notes); store.set('prepChecks', state.prep.checks); store.set('deckMarks', state.deck.marks);
+  store.set('bookmarks', state.bookmarks); store.set('notes', state.notes); store.set('trip', state.trip); store.set('prepChecks', state.prep.checks); store.set('deckMarks', state.deck.marks);
   auth.applying = false;
   updateBmCount();
-  var typing = document.activeElement && /^note-/.test(document.activeElement.id || '');
+  var typing = document.activeElement && document.activeElement.closest && document.activeElement.closest('#notes');
   if (!typing && !state.query) renderMain();
   if (modal && modal.type !== 'reviews') renderModal();
 }
