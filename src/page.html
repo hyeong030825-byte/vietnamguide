@@ -350,6 +350,7 @@ var T = {
     nt_lockDesc: '예약·일정과 지출 기록은 계정에 저장돼요. 휴대폰과 PC에서 같이 볼 수 있고, 폰을 바꿔도 사라지지 않아요.',
     nt_lockBtn: '로그인하기', nt_lockFree: '숙소, 기사님께 보여주기, 메모는 로그인 없이 쓸 수 있어요.',
     nt_lockKept: '이 기기에 적어 둔 {n}개는 지워지지 않아요. 로그인하면 다시 보여요.',
+    nt_today: '오늘', nt_yesterday: '어제', nt_dayBefore: '그저께', nt_allDays: '전체', nt_dayView: '날짜별 보기',
 
     results: '“{q}” 검색 결과 {n}개', secPhrases: '회화', secDishes: '메뉴', secWords: '메뉴판 단어', secTabs: '관련 정보',
     noResults: '검색 결과가 없어요', tryThese: '이런 단어로 찾아보세요', goTab: '탭에서 보기',
@@ -566,6 +567,7 @@ var T = {
     nt_lockDesc: 'Bookings and spending are saved to your account, so you can use them on your phone and computer and keep them if you change phones.',
     nt_lockBtn: 'Log in', nt_lockFree: 'Stays, the driver screen and memos work without logging in.',
     nt_lockKept: 'The {n} saved on this device are kept. They show again after you log in.',
+    nt_today: 'Today', nt_yesterday: 'Yesterday', nt_dayBefore: '2 days ago', nt_allDays: 'All', nt_dayView: 'View by day',
 
     results: '{n} results for “{q}”', secPhrases: 'Phrases', secDishes: 'Dishes', secWords: 'Menu words', secTabs: 'Related',
     noResults: 'No matches', tryThese: 'Try one of these', goTab: 'Open tab',
@@ -2594,7 +2596,14 @@ function mergeTrip(a, b) {
   });
   return out;
 }
-function todayStr() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+/* the date n days ago on this device's clock, as "2026-12-03" */
+function dayOffset(n) { var d = new Date(); d.setDate(d.getDate() - n); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+function todayStr() { return dayOffset(0); }
+/* "2026-12-03" → "12월 3일" / "Dec 3" (for the day buttons) */
+function dayShort(s) {
+  var p = s.split('-'), m = Number(p[1]), d = Number(p[2]);
+  return state.lang === 'en' ? ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1] + ' ' + d : m + '월 ' + d + '일';
+}
 /* "2026-12-03" → "12월 3일 (목)" / "Dec 3 (Thu)" */
 function dayLabel(s) {
   if (!s) return t('nt_noDate');
@@ -2654,6 +2663,7 @@ var state = {
   noteTab: (function () { var v = store.get('noteTab', 'hotels'); return NOTE_TABS.some(function (x) { return x.v === v; }) ? v : 'hotels'; })(),
   noteArm: null, /* "list:id" of the note item whose delete button is armed */
   noteDraft: { date: '', item: '', amount: '' }, /* the spending form, kept across redraws */
+  noteDay: '', /* spending list: one day's entries ("2026-12-03"), or '' for every day */
   prep: { checks: (function () { var c = store.get('prepChecks', {}); return c && typeof c === 'object' && !Array.isArray(c) ? c : {}; })(), resetArmed: false },
   deck: {
     cur: null, flipped: false, source: 'all', order: null, resetArmed: false,
@@ -3802,21 +3812,33 @@ function noteSpend() {
   /* newest day first; inside a day the latest entry first */
   sp.slice().reverse().forEach(function (x) { var k = x.date || ''; if (!days[k]) { days[k] = []; keys.push(k); } days[k].push(x); });
   keys.sort(function (a, b) { return a === b ? 0 : !a ? 1 : !b ? -1 : a < b ? 1 : -1; });
-  var amt = parseVnd(dr.amount);
+  var amt = parseVnd(dr.amount), cur = dr.date || todayStr();
+  var sel = state.noteDay && days[state.noteDay] ? state.noteDay : '', shown = sel ? [sel] : keys;
+  var chipCls = function (on) { return 'px-2.5 py-1 rounded-full text-xs font-semibold border cursor-pointer transition-colors ' + (on ? 'bg-accent-500/15 text-accent-400 border-accent-500/40' : 'border-background-200 bg-background-50 text-foreground-500 hover:text-foreground-900'); };
+  var quick = [['nt_today', 0], ['nt_yesterday', 1], ['nt_dayBefore', 2]].map(function (q) {
+    var d = dayOffset(q[1]);
+    return '<button type="button" data-action="spend-day" data-value="' + d + '" aria-pressed="' + (cur === d) + '" class="' + chipCls(cur === d) + '">' + esc(t(q[0])) + '</button>';
+  }).join('');
+  var amtChips = NOTE_CHIPS.map(function (c) {
+    return '<button type="button" data-action="spend-chip" data-value="' + c + '" class="px-2 py-1 rounded-full text-[11px] font-semibold border border-background-200 bg-background-50 text-foreground-500 hover:text-foreground-900 cursor-pointer transition-colors tabular">' + (c / 1000) + 'k</button>';
+  }).join('');
+  var lbl = 'block text-[11px] font-bold text-foreground-400';
   var form = '<div class="' + NOTE_ROW + '">' +
-    '<div class="grid grid-cols-2 gap-2">' +
-    '<div class="col-span-2 space-y-1"><label for="note-sp-item" class="block text-[11px] font-bold text-foreground-400">' + esc(t('nt_spItem')) + '</label><input id="note-sp-item" type="text" maxlength="80" autocomplete="off" value="' + esc(dr.item) + '" placeholder="' + esc(t('nt_spItemPh')) + '" class="' + NOTE_INPUT + '"></div>' +
-    '<div class="col-span-2 sm:col-span-1 space-y-1"><label for="note-sp-amt" class="block text-[11px] font-bold text-foreground-400">' + esc(t('nt_spAmt')) + '</label><input id="note-sp-amt" type="text" inputmode="numeric" autocomplete="off" value="' + esc(dr.amount) + '" placeholder="' + esc(t('nt_spAmtPh')) + '" class="tabular ' + NOTE_INPUT + '"></div>' +
-    '<div class="col-span-2 sm:col-span-1 space-y-1"><label for="note-sp-date" class="block text-[11px] font-bold text-foreground-400">' + esc(t('nt_planDate')) + '</label><input id="note-sp-date" type="date" value="' + esc(dr.date || todayStr()) + '" class="' + NOTE_INPUT + '"></div></div>' +
-    '<div class="flex flex-wrap gap-1.5">' + NOTE_CHIPS.map(function (c) {
-      return '<button type="button" data-action="spend-chip" data-value="' + c + '" class="px-2 py-1 rounded-full text-[11px] font-semibold border border-background-200 bg-background-50 text-foreground-500 hover:text-foreground-900 cursor-pointer transition-colors tabular">' + (c / 1000) + 'k</button>';
-    }).join('') + '</div>' +
+    '<div class="space-y-1"><label for="note-sp-item" class="' + lbl + '">' + esc(t('nt_spItem')) + '</label><input id="note-sp-item" type="text" maxlength="80" autocomplete="off" value="' + esc(dr.item) + '" placeholder="' + esc(t('nt_spItemPh')) + '" class="' + NOTE_INPUT + '"></div>' +
+    '<div class="space-y-1.5"><label for="note-sp-amt" class="' + lbl + '">' + esc(t('nt_spAmt')) + '</label><input id="note-sp-amt" type="text" inputmode="numeric" autocomplete="off" value="' + esc(dr.amount) + '" placeholder="' + esc(t('nt_spAmtPh')) + '" class="tabular ' + NOTE_INPUT + '"><div class="flex flex-wrap gap-1.5">' + amtChips + '</div></div>' +
+    '<div class="space-y-1.5"><div class="flex items-baseline justify-between gap-2"><label for="note-sp-date" class="' + lbl + '">' + esc(t('nt_planDate')) + '</label><span id="note-sp-datelabel" class="text-xs font-bold text-accent-400">' + esc(dayLabel(cur)) + '</span></div>' +
+    '<div class="flex flex-wrap items-center gap-1.5">' + quick + '<input id="note-sp-date" type="date" value="' + esc(cur) + '" class="' + NOTE_INPUT.replace('w-full', 'w-auto flex-1 min-w-[8.5rem]') + '"></div></div>' +
     '<div class="flex items-center gap-3"><p id="note-sp-prev" class="flex-1 min-w-0 text-xs text-foreground-500 tabular" aria-live="polite">' + (amt ? fmt(amt) + t('unitV') + ' ≈ ' + fmt(amt * effRate() / 1000) + t('unitK') : '') + '</p>' +
     '<button type="button" data-action="spend-add" class="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-accent-500 hover:bg-accent-400 text-background-50 text-sm font-bold cursor-pointer transition-colors"><i class="ri-add-line text-base"></i>' + esc(t('nt_spAdd')) + '</button></div></div>';
+  /* one button per day that has entries, so a day is one tap away instead of a scroll */
+  var dated = keys.filter(Boolean);
+  var dayChips = dated.length > 1 ? '<div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="' + esc(t('nt_dayView')) + '">' +
+    '<button type="button" data-action="spend-filter" data-value="" aria-pressed="' + !sel + '" class="' + chipCls(!sel) + '">' + esc(t('nt_allDays')) + '</button>' +
+    dated.map(function (k) { return '<button type="button" data-action="spend-filter" data-value="' + k + '" aria-pressed="' + (sel === k) + '" class="tabular ' + chipCls(sel === k) + '">' + esc(dayShort(k)) + '</button>'; }).join('') + '</div>' : '';
   var head = sp.length ? '<div class="rounded-xl bg-accent-500/10 border border-accent-500/30 p-3 flex items-baseline justify-between gap-3 flex-wrap">' +
     '<span class="text-xs font-bold text-accent-400">' + esc(t('nt_spTotal')) + '</span>' +
     '<span class="text-right"><span class="block text-lg font-extrabold text-foreground-950 tabular">' + fmt(total) + esc(t('unitV')) + '</span><span class="block text-xs text-foreground-500">≈ ' + krwSpan(total) + '</span></span></div>' : '';
-  var list = keys.map(function (k) {
+  var list = shown.map(function (k) {
     var sub = 0; days[k].forEach(function (x) { sub += x.vnd; });
     return '<div class="space-y-1"><p class="flex items-baseline justify-between gap-2 text-xs font-bold text-foreground-400 px-1"><span>' + esc(dayLabel(k)) + '</span><span class="tabular font-semibold">' + fmt(sub) + esc(t('unitV')) + ' · ' + krwSpan(sub) + '</span></p>' +
       days[k].map(function (x) {
@@ -3825,7 +3847,7 @@ function noteSpend() {
           '<button type="button" data-action="spend-del" data-id="' + x.id + '" aria-label="' + esc(t('nt_del')) + '" title="' + esc(t('nt_del')) + '" class="p-1.5 rounded-md text-foreground-400 hover:text-foreground-950 hover:bg-background-200 cursor-pointer transition-colors flex-shrink-0"><i class="ri-delete-bin-line"></i></button></div>';
       }).join('') + '</div>';
   }).join('');
-  return form + head + (list || '<p class="' + NOTE_HINT + '">' + esc(t('nt_spEmpty')) + '</p>') +
+  return form + head + dayChips + (list || '<p class="' + NOTE_HINT + '">' + esc(t('nt_spEmpty')) + '</p>') +
     '<p class="text-[11px] text-foreground-400">' + esc(tf('rateLine', { r: round2(effRate()).toString() })) + ' · ' + esc(t('nt_spRateNote')) + '</p>';
 }
 function noteMemos() {
@@ -4333,7 +4355,9 @@ function spendAdd() {
   var dr = state.noteDraft, vnd = parseVnd(dr.amount);
   if (!vnd) { toast(t('nt_spNeed'), 'ri-information-line'); var a = $('#note-sp-amt'); if (a) a.focus(); return; }
   if (state.trip.spend.length >= TRIP_MAX.spend) { toast(t('nt_limit_spend'), 'ri-information-line'); return; }
-  state.trip.spend.push({ id: newId(), date: dr.date || todayStr(), item: dr.item.trim().slice(0, 80), vnd: vnd });
+  var when = dr.date || todayStr();
+  state.trip.spend.push({ id: newId(), date: when, item: dr.item.trim().slice(0, 80), vnd: vnd });
+  if (state.noteDay && state.noteDay !== when) state.noteDay = ''; /* the new entry must be on screen */
   dr.item = ''; dr.amount = '';
   noteSaved(); noteRerender('#note-sp-item');
 }
@@ -4342,6 +4366,17 @@ function spendAmountInput(el) {
   var raw = el.value, n = parseVnd(raw);
   if (!/k\s*$/i.test(raw)) { n = Math.min(parseNum(raw), 999999999999); el.value = n ? fmt(n) : ''; }
   state.noteDraft.amount = el.value; spendPreview(n);
+}
+/* the date label and the 오늘 / 어제 / 그저께 buttons follow the date box without redrawing the card */
+function spendDateUi() {
+  var cur = state.noteDraft.date || todayStr(), lab = $('#note-sp-datelabel');
+  if (lab) lab.textContent = dayLabel(cur);
+  $$('[data-action="spend-day"]').forEach(function (b) {
+    var on = b.getAttribute('data-value') === cur;
+    b.setAttribute('aria-pressed', on);
+    ['bg-accent-500/15', 'text-accent-400', 'border-accent-500/40'].forEach(function (c) { b.classList.toggle(c, on); });
+    ['border-background-200', 'bg-background-50', 'text-foreground-500', 'hover:text-foreground-900'].forEach(function (c) { b.classList.toggle(c, !on); });
+  });
 }
 function spendPreview(n) {
   var p = $('#note-sp-prev'); if (p) p.textContent = n ? fmt(n) + t('unitV') + ' ≈ ' + fmt(n * effRate() / 1000) + t('unitK') : '';
@@ -4440,6 +4475,8 @@ document.addEventListener('click', function (e) {
     case 'note-del': noteDelete(el.getAttribute('data-list'), el.getAttribute('data-id')); break;
     case 'spend-add': spendAdd(); break;
     case 'spend-chip': state.noteDraft.amount = fmt(Number(v)); var sa = $('#note-sp-amt'); if (sa) { sa.value = state.noteDraft.amount; sa.focus(); } spendPreview(Number(v)); break;
+    case 'spend-day': state.noteDraft.date = v; var sdi = $('#note-sp-date'); if (sdi) sdi.value = v; spendDateUi(); break;
+    case 'spend-filter': state.noteDay = v; noteRerender(); break;
     case 'spend-del': var sid = el.getAttribute('data-id'); state.trip.spend = state.trip.spend.filter(function (x) { return x.id !== sid; }); noteSaved(); noteRerender(); break;
     case 'note-copy-all': var all = noteAllText(); if (all) copyText(all); else toast(t('nt_nothing'), 'ri-information-line'); break;
     case 'clear-search': state.query = ''; $('#search').value = ''; updateSearchClear(); applyStatic(); renderMain(); $('#search').focus(); break;
@@ -4493,7 +4530,7 @@ document.addEventListener('input', function (e) {
   if (e.target.hasAttribute && e.target.hasAttribute('data-nf')) { noteEdit(e.target); return; }
   if (id === 'note-sp-item') { state.noteDraft.item = e.target.value; return; }
   if (id === 'note-sp-amt') { spendAmountInput(e.target); return; }
-  if (id === 'note-sp-date') { state.noteDraft.date = e.target.value; return; }
+  if (id === 'note-sp-date') { state.noteDraft.date = e.target.value; spendDateUi(); return; }
   if (id === 'search') {
     state.query = e.target.value.trim(); updateSearchClear(); applyStatic(); renderMain();
   } else if (id === 'calc-input') {
