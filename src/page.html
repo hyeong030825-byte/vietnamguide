@@ -49,15 +49,68 @@
 </div>
 
 <section class="hero relative w-full overflow-hidden border-b border-background-200">
-  <div class="absolute inset-0 w-full h-full">
+  <svg class="hero-scene" viewBox="0 44 390 272" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="hm-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hm-sky1"/><stop offset=".55" class="hm-sky2"/><stop offset="1" class="hm-sky3"/></linearGradient>
+      <linearGradient id="hm-riv" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hm-riv1"/><stop offset="1" class="hm-riv2"/></linearGradient>
+      <linearGradient id="hm-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="hm-page" stop-opacity="0"/><stop offset="1" class="hm-page" stop-opacity="1"/></linearGradient>
+      <g id="hm-ln">
+        <line x1="0" y1="-4" x2="0" y2="6" class="hm-string" stroke-width="1.4"/>
+        <rect x="-6" y="5" width="12" height="4" rx="1" class="hm-cap"/>
+        <ellipse cx="0" cy="21" rx="12" ry="13" class="hm-ln-body"/>
+        <ellipse cx="0" cy="21" rx="5" ry="13" fill="none" stroke="#FFF3D0" stroke-opacity=".5"/>
+        <rect x="-5" y="33" width="10" height="3" rx="1" class="hm-cap"/>
+        <line x1="0" y1="36" x2="0" y2="44" class="hm-cap-l" stroke-width="2"/>
+      </g>
+      <path id="hm-wn" d="M0 14V5a5 5 0 0 1 10 0V14Z"/>
+    </defs>
+    <rect y="44" width="390" height="272" fill="url(#hm-sky)"/>
+    <g fill="#FFF3D0" class="hm-stars">
+      <circle cx="30" cy="46" r="1.3"/><circle cx="84" cy="100" r="1.1"/><circle cx="152" cy="52" r="1.5"/><circle cx="246" cy="52" r="1.3"/>
+      <circle cx="366" cy="120" r="1.4"/><circle cx="240" cy="122" r="1.1"/><circle cx="372" cy="188" r="1.1"/><circle cx="300" cy="96" r="1.2"/>
+      <circle cx="12" cy="100" r="1.1"/><circle cx="378" cy="64" r="1.2"/><circle cx="224" cy="96" r="1"/><circle cx="268" cy="196" r="1"/>
+      <path d="M326 70l1.2 2.8 2.8 1.2-2.8 1.2L326 78l-1.2-2.8L322 74l2.8-1.2z"/><path d="M228 60l1 2.4 2.4 1-2.4 1L228 67l-1-2.4L224.6 63.6l2.4-1z"/>
+    </g>
+    <path d="M-10 56Q195 136 400 56" fill="none" class="hm-string" stroke-width="1.8"/>
+    <circle cx="322" cy="152" r="62" class="hm-halo"/><circle cx="322" cy="152" r="46" class="hm-halo"/><circle cx="322" cy="152" r="31" class="hm-moon"/>
+    <g class="hm-crater" opacity=".3"><circle cx="312" cy="144" r="4.5"/><circle cx="331" cy="160" r="5.5"/><circle cx="319" cy="164" r="2.5"/><circle cx="332" cy="142" r="2"/></g>
+    <g fill="#FFCD00" class="hm-lglow"><circle cx="40" cy="79.6" r="24"/><circle cx="113" cy="87.8" r="24"/><circle cx="200" cy="91" r="24"/><circle cx="277" cy="87.8" r="24"/><circle cx="350" cy="79.6" r="24"/></g>
+    <use href="#hm-ln" transform="translate(40 64.6) scale(.7)" style="color:#DA251D;--cap:#F4BE3E"/>
+    <use href="#hm-ln" transform="translate(113 72.8) scale(.7)" style="color:#F4BE3E;--cap:#B3261E"/>
+    <use href="#hm-ln" transform="translate(200 76) scale(.7)" style="color:#DA251D;--cap:#F4BE3E"/>
+    <use href="#hm-ln" transform="translate(277 72.8) scale(.7)" style="color:#F4BE3E;--cap:#B3261E"/>
+    <use href="#hm-ln" transform="translate(350 64.6) scale(.7)" style="color:#DA251D;--cap:#F4BE3E"/>
+    <path d="M0 214L50 176 110 206 180 164 250 204 320 172 390 200V280H0Z" class="hm-far"/>
+    <path d="M0 236L60 208 130 230 200 200 270 228 340 206 390 222V280H0Z" class="hm-mid"/>
+    <ellipse cx="120" cy="238" rx="150" ry="10" class="hm-mist" opacity=".12"/><ellipse cx="300" cy="232" rx="130" ry="9" class="hm-mist" opacity=".12"/>
+    <rect x="4" y="244" width="58" height="34" class="hm-fac1"/><polygon points="0,244 66,244 57,228 9,228" class="hm-roof"/><line x1="0" y1="244" x2="66" y2="244" class="hm-ridge" stroke-width="2"/>
+    <use href="#hm-wn" x="14" y="252" class="hm-win"/><use href="#hm-wn" x="46" y="252" class="hm-win"/><path d="M29 278V270a5 5 0 0 1 10 0V278Z" class="hm-door"/>
+    <rect x="68" y="238" width="48" height="40" class="hm-fac2"/><polygon points="64,238 120,238 111,223 73,223" class="hm-roof"/><line x1="64" y1="238" x2="120" y2="238" class="hm-ridge" stroke-width="2"/>
+    <use href="#hm-wn" x="76" y="246" class="hm-win"/><use href="#hm-wn" x="98" y="246" class="hm-win"/><path d="M87 278V270a5 5 0 0 1 10 0V278Z" class="hm-door"/>
+    <rect x="122" y="252" width="62" height="26" class="hm-fac3"/><polygon points="118,252 188,252 179,238 127,238" class="hm-roof"/><line x1="118" y1="252" x2="188" y2="252" class="hm-ridge" stroke-width="2"/>
+    <use href="#hm-wn" x="134" y="259" class="hm-win"/><use href="#hm-wn" x="166" y="259" class="hm-win"/>
+    <rect x="190" y="240" width="54" height="38" class="hm-fac1"/><polygon points="186,240 248,240 239,225 195,225" class="hm-roof"/><line x1="186" y1="240" x2="248" y2="240" class="hm-ridge" stroke-width="2"/>
+    <use href="#hm-wn" x="199" y="248" class="hm-win"/><use href="#hm-wn" x="226" y="248" class="hm-win"/><path d="M213 278V270a5 5 0 0 1 10 0V278Z" class="hm-door"/>
+    <rect x="250" y="230" width="60" height="48" class="hm-fac2"/><polygon points="246,230 314,230 305,215 255,215" class="hm-roof"/><line x1="246" y1="230" x2="314" y2="230" class="hm-ridge" stroke-width="2"/>
+    <use href="#hm-wn" x="259" y="238" class="hm-win"/><use href="#hm-wn" x="291" y="238" class="hm-win"/><path d="M274 278V268a6 6 0 0 1 12 0V278Z" class="hm-door"/>
+    <rect x="316" y="216" width="70" height="62" class="hm-fac3"/><polygon points="312,216 390,216 381,200 321,200" class="hm-roof"/><line x1="312" y1="216" x2="390" y2="216" class="hm-ridge" stroke-width="2"/>
+    <use href="#hm-wn" x="326" y="224" class="hm-win"/><use href="#hm-wn" x="366" y="224" class="hm-win"/><use href="#hm-wn" x="326" y="246" class="hm-win"/><use href="#hm-wn" x="366" y="246" class="hm-win"/>
+    <path d="M345 278V266a6 6 0 0 1 12 0V278Z" class="hm-door"/>
+    <rect y="278" width="390" height="4" class="hm-quay"/><rect y="282" width="390" height="34" fill="url(#hm-riv)"/>
+    <g class="hm-streak" opacity=".42"><rect x="8" y="285" width="52" height="3"/><rect x="72" y="285" width="42" height="3"/><rect x="126" y="285" width="56" height="3"/><rect x="192" y="285" width="50" height="3"/><rect x="252" y="285" width="56" height="3"/><rect x="320" y="285" width="62" height="3"/><rect x="20" y="292" width="30" height="2"/><rect x="134" y="292" width="36" height="2"/><rect x="264" y="292" width="34" height="2"/><rect x="332" y="292" width="40" height="2"/></g>
+    <g fill="#FFCD00" class="hm-cglow"><circle cx="262" cy="297" r="9"/><circle cx="306" cy="301" r="9"/><circle cx="352" cy="295" r="9"/></g>
+    <g fill="#FFCD00"><ellipse cx="262" cy="297" rx="5" ry="2.2"/><ellipse cx="306" cy="301" rx="5" ry="2.2"/><ellipse cx="352" cy="295" rx="5" ry="2.2"/></g>
+    <rect y="262" width="390" height="54" fill="url(#hm-fade)"/>
+  </svg>
+  <div class="hero-paint absolute inset-0 w-full h-full">
     <canvas id="hero-canvas" role="img" aria-label="해 질 녘 등불과 전구가 켜진 호이안 옛 거리 일러스트" title="말은 통하게, 계산은 신속하게, 여행은 안전하게!" class="w-full h-full block"></canvas>
     <div class="hero-veil absolute inset-0"></div>
   </div>
   <svg id="hero-ropes" class="absolute inset-0 w-full h-full pointer-events-none" aria-hidden="true"></svg>
-  <div class="relative z-10 w-full max-w-5xl mx-auto text-center px-4 py-12 md:py-16">
-    <div class="banner-wrap"><h1 class="banner"><span class="ht" data-i18n="heroS1">말은 통하게,</span> <span class="ht" data-i18n="heroS2">계산은 신속하게,</span> <span class="ht" data-i18n="heroS3">여행은 안전하게!</span></h1></div>
+  <div class="hero-body relative z-10 w-full max-w-5xl mx-auto text-center px-4 py-12 md:py-16">
+    <div class="banner-wrap"><span class="hero-eyebrow" aria-hidden="true">XIN CHÀO VIỆT NAM</span><h1 class="banner"><span class="ht" data-i18n="heroS1">말은 통하게,</span> <span class="ht" data-i18n="heroS2">계산은 신속하게,</span> <span class="ht" data-i18n="heroS3">여행은 안전하게!</span></h1></div>
     <p class="hero-desc text-sm md:text-base text-foreground-600 mb-7 max-w-xl mx-auto" data-i18n="heroDesc">베트남어 발음 듣기부터 간편 환율 계산, '고수 빼기' 기능까지 한곳에서 이용해 보세요.</p>
-    <div class="relative max-w-xl mx-auto">
+    <div class="hero-search relative max-w-xl mx-auto">
       <i class="ri-search-line absolute left-4 top-1/2 -translate-y-1/2 text-foreground-400 text-lg"></i>
       <label for="search" class="sr-only" data-i18n="searchLabel">검색</label>
       <input id="search" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" spellcheck="false" data-i18n-ph="searchPh" placeholder="단어, 메뉴명, 표현, 도시 검색 (예: 고수, 얼음, 계산, 택시, 나트랑)..." class="w-full pl-11 pr-11 py-3.5 text-sm bg-background-100/90 border border-background-300 rounded-2xl text-foreground-950 placeholder-foreground-400 focus:outline-none focus:border-accent-500 focus:ring-2 focus:ring-accent-500/30 transition" value="">
@@ -86,14 +139,14 @@
   </div>
 </footer>
 
-<nav class="md:hidden fixed bottom-0 left-0 right-0 z-40 glass-effect border-t border-background-200 px-2 pt-2 safe-bottom-pad flex justify-around">
-  <button type="button" data-action="tab" data-value="exp" data-sign="blue" class="tab-m sign-blue flex flex-col items-center gap-1 text-[10px] px-2 py-0.5 rounded-lg transition-colors cursor-pointer text-foreground-400"><i class="ri-compass-3-line text-lg"></i><span data-i18n="mtab_exp">문화체험</span></button>
-  <button type="button" data-action="tab" data-value="phrases" data-sign="red" class="tab-m sign-red flex flex-col items-center gap-1 text-[10px] px-2 py-0.5 rounded-lg transition-colors cursor-pointer text-accent-400"><i class="ri-chat-3-line text-lg"></i><span data-i18n="mtab_phrases">회화</span></button>
-  <button type="button" data-action="tab" data-value="calc" data-sign="green" class="tab-m sign-green flex flex-col items-center gap-1 text-[10px] px-2 py-0.5 rounded-lg transition-colors cursor-pointer text-foreground-400"><i class="ri-calculator-line text-lg"></i><span data-i18n="mtab_calc">동계산</span></button>
-  <button type="button" data-action="tab" data-value="food" data-sign="yellow" class="tab-m sign-yellow flex flex-col items-center gap-1 text-[10px] px-2 py-0.5 rounded-lg transition-colors cursor-pointer text-foreground-400"><i class="ri-restaurant-2-line text-lg"></i><span data-i18n="mtab_food">음식</span></button>
-  <button type="button" data-action="tab" data-value="emergency" data-sign="blue" class="tab-m sign-blue flex flex-col items-center gap-1 text-[10px] px-2 py-0.5 rounded-lg transition-colors cursor-pointer text-foreground-400"><i class="ri-shield-star-line text-lg"></i><span data-i18n="mtab_emergency">긴급</span></button>
-  <button type="button" data-action="tab" data-value="prep" data-sign="red" class="tab-m sign-red flex flex-col items-center gap-1 text-[10px] px-2 py-0.5 rounded-lg transition-colors cursor-pointer text-foreground-400"><i class="ri-suitcase-line text-lg"></i><span data-i18n="mtab_prep">준비</span></button>
-  <button type="button" data-action="tab" data-value="reviews" data-sign="green" hidden class="tab-m sign-green flex flex-col items-center gap-1 text-[10px] px-2 py-0.5 rounded-lg transition-colors cursor-pointer text-foreground-400"><i class="ri-quill-pen-line text-lg"></i><span data-i18n="mtab_reviews">후기</span></button>
+<nav class="m-nav md:hidden fixed bottom-0 left-0 right-0 z-40 glass-effect border-t border-background-200 px-2 pt-2 safe-bottom-pad flex justify-around" aria-label="main">
+  <button type="button" data-action="tab" data-value="exp" data-sign="blue" class="tab-m sign-blue flex flex-col items-center gap-[3px] text-[10.5px] px-1 py-0.5 rounded-lg transition-colors cursor-pointer text-foreground-400"><i class="ri-compass-3-line text-lg"></i><span data-i18n="mtab_exp">문화체험</span></button>
+  <button type="button" data-action="tab" data-value="phrases" data-sign="red" class="tab-m sign-red flex flex-col items-center gap-[3px] text-[10.5px] px-1 py-0.5 rounded-lg transition-colors cursor-pointer text-accent-400"><i class="ri-chat-3-line text-lg"></i><span data-i18n="mtab_phrases">회화</span></button>
+  <button type="button" data-action="tab" data-value="calc" data-sign="green" class="tab-m sign-green flex flex-col items-center gap-[3px] text-[10.5px] px-1 py-0.5 rounded-lg transition-colors cursor-pointer text-foreground-400"><i class="ri-calculator-line text-lg"></i><span data-i18n="mtab_calc">동계산</span></button>
+  <button type="button" data-action="tab" data-value="food" data-sign="yellow" class="tab-m sign-yellow flex flex-col items-center gap-[3px] text-[10.5px] px-1 py-0.5 rounded-lg transition-colors cursor-pointer text-foreground-400"><i class="ri-restaurant-2-line text-lg"></i><span data-i18n="mtab_food">음식</span></button>
+  <button type="button" data-action="tab" data-value="emergency" data-sign="blue" class="tab-m sign-blue flex flex-col items-center gap-[3px] text-[10.5px] px-1 py-0.5 rounded-lg transition-colors cursor-pointer text-foreground-400"><i class="ri-shield-star-line text-lg"></i><span data-i18n="mtab_emergency">긴급</span></button>
+  <button type="button" data-action="tab" data-value="prep" data-sign="red" class="tab-m sign-red flex flex-col items-center gap-[3px] text-[10.5px] px-1 py-0.5 rounded-lg transition-colors cursor-pointer text-foreground-400"><i class="ri-suitcase-line text-lg"></i><span data-i18n="mtab_prep">준비</span></button>
+  <button type="button" data-action="tab" data-value="reviews" data-sign="green" hidden class="tab-m sign-green flex flex-col items-center gap-[3px] text-[10.5px] px-1 py-0.5 rounded-lg transition-colors cursor-pointer text-foreground-400"><i class="ri-quill-pen-line text-lg"></i><span data-i18n="mtab_reviews">후기</span></button>
 </nav>
 
 </div>
@@ -153,6 +206,7 @@ var T = {
     siteLang: '사이트 언어', themeToLight: '밝은 화면으로 보기', themeToDark: '어두운 화면으로 보기', toastLight: '밝은 화면으로 바꿨어요', toastDark: '어두운 화면으로 바꿨어요', polite: '존댓말', casual: '반말',
     deck: '단어장 카드', bookmarksTitle: '북마크 모아보기',
     tab_exp: '문화체험', mtab_exp: '문화체험', tab_reviews: '여행 후기', mtab_reviews: '후기',
+    qp_title: '상황별 바로 말하기', qp_all: '회화 전체', qp_food: '식당에서', qp_cafe: '카페에서', qp_move: '택시 탈 때', qp_help: '급할 때',
     ev_city: '도시별 여행', city_title: '도시별 여행 정보', city_desc: '도시를 고르면 여행 정보를 한눈에 보고, 관광지·맛집·체험으로 바로 넘어갈 수 있어요.',
     q_fly: '인천 직항', q_airport: '공항 → 시내', q_best: '여행하기 좋은 때', q_rain: '우기', q_days: '추천 일정', q_stay: '숙소 추천 지역',
     ci_more: '가는 법·날씨·숙소·이동·알아 둘 점 자세히 보기', map_go: '가이드 보기', map_hint: '지도에서 도시를 누르면 가이드로 바로 갈 수 있어요.', map_alt: '베트남 지도와 여행 도시', jump_spots: '관광지', jump_eats: '현지인 맛집', jump_exp: '대표 체험', jump_food: '꼭 먹어 볼 음식', card_more: '자세히', card_less: '접기',
@@ -206,7 +260,7 @@ var T = {
     heroS1: '말은 통하게,', heroS2: '계산은 신속하게,', heroS3: '여행은 안전하게!',
     heroTitle: '말은 통하게, 계산은 신속하게, 여행은 안전하게!',
     heroDesc: '베트남어 발음 듣기부터 간편 환율 계산, \'고수 빼기\' 기능까지 한곳에서 이용해 보세요.',
-    searchLabel: '검색', searchPh: '단어, 메뉴명, 표현, 도시 검색 (예: 고수, 얼음, 계산, 택시, 나트랑)...', clearSearch: '검색 지우기',
+    searchLabel: '검색', searchPhShort: '단어, 메뉴명, 표현, 도시 검색', searchPh: '단어, 메뉴명, 표현, 도시 검색 (예: 고수, 얼음, 계산, 택시, 나트랑)...', clearSearch: '검색 지우기',
     footerTag: '회화 · 환율 계산 · 메뉴판 해독 · 매너와 안전까지 한곳에',
     ft_about: '사이트 소개', ft_privacy: '개인정보처리방침', ft_contact: '문의',
     acct_login: '로그인', acct_title: '로그인', acct_mine: '내 계정', acct_why: '로그인하면 이런 게 좋아요',
@@ -370,6 +424,7 @@ var T = {
     siteLang: 'Site language', themeToLight: 'Switch to light mode', themeToDark: 'Switch to dark mode', toastLight: 'Light mode on', toastDark: 'Dark mode on', polite: 'Formal', casual: 'Casual',
     deck: 'Flashcards', bookmarksTitle: 'Bookmarks',
     tab_exp: 'Culture & Experiences', mtab_exp: 'Explore', tab_reviews: 'Trip Reviews', mtab_reviews: 'Reviews',
+    qp_title: 'Say it by situation', qp_all: 'All phrases', qp_food: 'Restaurant', qp_cafe: 'Café', qp_move: 'Taxi', qp_help: 'Help!',
     ev_city: 'City guides', city_title: 'City travel guides', city_desc: 'Pick a city for the essentials at a glance, then jump to its sights, local eats and things to do.',
     q_fly: 'Nonstop from Seoul', q_airport: 'Airport → town', q_best: 'Best time', q_rain: 'Rainy season', q_days: 'Typical trip', q_stay: 'Where to stay',
     ci_more: 'More: getting there, weather, stays, getting around and tips', map_go: 'Open guide', map_hint: 'Tap a city on the map to jump to its guide.', map_alt: 'Map of Vietnam with the guide cities', jump_spots: 'Sights', jump_eats: 'Local eats', jump_exp: 'Things to do', jump_food: 'Must-try food', card_more: 'More', card_less: 'Less',
@@ -423,7 +478,7 @@ var T = {
     heroS1: 'Speak with ease,', heroS2: 'count in a flash,', heroS3: 'travel safely!',
     heroTitle: 'Speak with ease, count in a flash, travel safely!',
     heroDesc: 'Listen to Vietnamese pronunciation, convert prices in a tap and use the no-cilantro switch, all in one place.',
-    searchLabel: 'Search', searchPh: 'Search words, dishes, phrases, cities (e.g. cilantro, ice, bill, taxi, Hanoi)...', clearSearch: 'Clear search',
+    searchLabel: 'Search', searchPhShort: 'Search words, dishes, phrases', searchPh: 'Search words, dishes, phrases, cities (e.g. cilantro, ice, bill, taxi, Hanoi)...', clearSearch: 'Clear search',
     footerTag: 'Phrases · currency · menu decoding · manners and safety in one place',
     ft_about: 'About', ft_privacy: 'Privacy policy (Korean)', ft_contact: 'Contact',
     acct_login: 'Log in', acct_title: 'Log in', acct_mine: 'My account', acct_why: 'Logging in lets you',
@@ -3387,11 +3442,12 @@ function eatCard(e, showCity) {
 function expViewSeg() {
   var views = [{ v: 'city', ic: 'ri-map-2-line', label: t('ev_city') }, { v: 'culture', ic: 'ri-ancient-gate-line', label: t('ev_culture') }];
   if (GIFTS.length) views.push({ v: 'gift', ic: 'ri-gift-line', label: t('ev_gift') });
-  return '<div class="grid ' + (views.length === 3 ? 'grid-cols-3' : 'grid-cols-2') + ' gap-1 p-1 rounded-2xl bg-background-100 border border-background-200">' +
+  /* phones: pill chips in a row (max-md:); md and up: the boxed segmented control */
+  return '<div class="grid ' + (views.length === 3 ? 'grid-cols-3' : 'grid-cols-2') + ' gap-1 p-1 rounded-2xl bg-background-100 border border-background-200 max-md:flex max-md:gap-2 max-md:overflow-x-auto max-md:no-scrollbar max-md:-mx-4 max-md:px-4 max-md:bg-transparent max-md:border-0 max-md:rounded-none">' +
     views.map(function (it) {
       var on = (state.expView === 'gift' && !GIFTS.length ? 'city' : state.expView) === it.v;
-      return '<button type="button" data-action="exp-view" data-value="' + it.v + '" aria-pressed="' + on + '" class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold text-center leading-tight cursor-pointer transition-colors border ' +
-        (on ? 'bg-accent-500/15 text-accent-400 border-accent-500/40' : 'text-foreground-500 hover:text-foreground-900 border-transparent') + '"><i class="' + it.ic + ' text-base"></i>' + esc(it.label) + '</button>';
+      return '<button type="button" data-action="exp-view" data-value="' + it.v + '" aria-pressed="' + on + '" class="flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-2 px-1.5 sm:px-3 py-2 sm:py-2.5 rounded-xl text-xs sm:text-sm font-bold text-center leading-tight cursor-pointer transition-colors border max-md:flex-none max-md:flex-row max-md:h-11 max-md:px-[18px] max-md:py-0 max-md:rounded-full max-md:text-sm max-md:whitespace-nowrap ' +
+        (on ? 'bg-accent-500/15 text-accent-400 border-accent-500/40 max-md:bg-accent-500 max-md:text-background-50 max-md:border-accent-500' : 'text-foreground-500 hover:text-foreground-900 border-transparent max-md:bg-background-50 max-md:border-background-300 max-md:text-foreground-800 max-md:font-medium') + '"><span class="max-md:hidden inline-flex"><i class="' + it.ic + ' text-base"></i></span>' + esc(it.label) + '</button>';
     }).join('') + '</div>';
 }
 /* 기념품: souvenir cards by category, plus what Korea lets you bring home */
@@ -3567,7 +3623,7 @@ function cityGuide(c) {
     '<div class="lg:col-span-2 space-y-2"><div id="vmap" class="vmap mx-auto w-full max-w-[300px] sm:max-w-[340px] lg:max-w-[380px]">' + vmapInner() + '</div>' +
     '<p class="text-[11px] text-foreground-400 text-center">' + esc(t('map_hint')) + '</p></div>' +
     '<div class="lg:col-span-3"><div class="hidden lg:grid grid-cols-2 gap-2">' + CITIES.map(function (o) { return cityListCard(o, c); }).join('') + '</div>' +
-    '<div class="grid grid-cols-3 gap-2 lg:hidden">' + picker + '</div></div></div>' +
+    '<div class="hidden min-[560px]:grid grid-cols-3 gap-2 lg:hidden">' + picker + '</div></div></div>' +
     '<div id="city-head" class="flex items-start gap-3 pt-1 scroll-mt-32"><div class="w-12 h-12 rounded-xl bg-background-50 border border-background-200 text-2xl flex items-center justify-center flex-shrink-0" aria-hidden="true">' + c.emoji + '</div>' +
     '<div class="min-w-0"><h3 class="font-sign text-foreground-950 text-xl leading-snug">' + esc(L(c.name)) +
     (state.lang === 'ko' ? ' <span class="vi font-sans text-sm font-semibold text-accent-400">' + esc(c.vi) + '</span>' : '') + '</h3>' +
@@ -3575,6 +3631,44 @@ function cityGuide(c) {
     '<div class="grid grid-cols-2 md:grid-cols-5 gap-2">' + facts + '</div>' + jumps + more +
     '<div id="city-eats" class="space-y-2 scroll-mt-32"><p class="text-xs font-bold text-foreground-400">' + esc(t('ci_eats')) + '</p><ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">' + eats + '</ul></div>' +
     '</div>';
+}
+/* ---- phone home: situation shortcuts and illustrated city cards ---- */
+function quickPhrases() {
+  var items = [['food', 'ri-restaurant-2-line', 'g'], ['cafe', 'ri-cup-line', 'j'], ['move', 'ri-taxi-line', 'b'], ['help', 'ri-alarm-warning-line', 'r']];
+  return '<div class="qp"><div class="qp-head"><h2 class="qp-title">' + esc(t('qp_title')) + '</h2>' +
+    '<button type="button" data-action="tab" data-value="phrases" class="qp-all"><span>' + esc(t('qp_all')) + '</span><i class="ri-arrow-right-s-line text-base"></i></button></div>' +
+    '<div class="qp-grid">' + items.map(function (it) {
+      return '<button type="button" data-action="phrase-go" data-value="' + it[0] + '" class="qp-tile"><span class="qp-disc ' + it[2] + '" aria-hidden="true"><i class="' + it[1] + '"></i></span><span>' + esc(t('qp_' + it[0])) + '</span></button>';
+    }).join('') + '</div></div>';
+}
+/* one small painting per city (148 x 188; the bottom third sits under the name) */
+var CITY_ART = {
+  danang: '<linearGradient id="ca-danang" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8F6A"/><stop offset="1" stop-color="#D9362B"/></linearGradient><rect width="148" height="188" fill="url(#ca-danang)"/><circle cx="104" cy="52" r="34" fill="#FFF6DE" opacity=".16"/><circle cx="104" cy="52" r="22" fill="#FFF6DE" opacity=".3"/><circle cx="104" cy="52" r="14" fill="#FFF6DE"/><path d="M16 34q5-6 10 0q5-6 10 0M46 20q4-5 8 0q4-5 8 0" fill="none" stroke="#FFF6DE" stroke-width="2" stroke-linecap="round"/><path d="M0 112L30 88 58 106 90 80 124 104 148 92V150H0Z" fill="#9E241B" opacity=".55"/><rect y="122" width="148" height="66" fill="#0E7A5C"/><path d="M8 122Q74 34 140 122" fill="none" stroke="#FFF6DE" stroke-width="5" stroke-linecap="round"/><path d="M38 91V122M74 78V122M110 91V122" stroke="#FFF6DE" stroke-width="3"/><path d="M0 140Q18.5 132 37 140T74 140T111 140T148 140" fill="none" stroke="#FFF6DE" stroke-opacity=".5" stroke-width="3"/>',
+  hoian: '<linearGradient id="ca-hoian" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE066"/><stop offset="1" stop-color="#FFA800"/></linearGradient><rect width="148" height="188" fill="url(#ca-hoian)"/><circle cx="74" cy="74" r="56" fill="#FFF6DE" opacity=".28"/><path d="M-4 18Q74 44 152 18" fill="none" stroke="#1E1816" stroke-width="1.5"/><path d="M74 31V38M22 25V36M126 25V36" stroke="#1E1816" stroke-width="1.6"/><rect x="62" y="37" width="24" height="7" rx="1.5" fill="#1E1816"/><ellipse cx="74" cy="74" rx="28" ry="33" fill="#DA251D"/><ellipse cx="74" cy="74" rx="11" ry="33" fill="none" stroke="#FFCD00" stroke-width="2" stroke-opacity=".75"/><rect x="64" y="105" width="20" height="7" rx="1.5" fill="#1E1816"/><path d="M74 112V134" stroke="#1E1816" stroke-width="3"/><ellipse cx="22" cy="49" rx="9" ry="13" fill="#0E7A5C"/><ellipse cx="126" cy="49" rx="9" ry="13" fill="#1A4A94"/>',
+  hue: '<linearGradient id="ca-hue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#27B38C"/><stop offset="1" stop-color="#0A5A45"/></linearGradient><rect width="148" height="188" fill="url(#ca-hue)"/><ellipse cx="30" cy="30" rx="20" ry="6" fill="#FFF6DE" opacity=".3"/><ellipse cx="118" cy="48" rx="16" ry="5" fill="#FFF6DE" opacity=".3"/><path d="M74 46V14" stroke="#FFF6DE" stroke-width="2.5"/><rect x="74" y="14" width="26" height="15" fill="#DA251D"/><circle cx="87" cy="21.5" r="3.2" fill="#FFCD00"/><polygon points="54,66 94,66 88,46 60,46" fill="#FFCD00"/><rect x="58" y="66" width="32" height="14" fill="#1E1816"/><polygon points="14,96 134,96 120,70 28,70" fill="#FFCD00"/><path d="M14 96H134" stroke="#B57A00" stroke-width="2"/><rect x="26" y="96" width="96" height="60" fill="#1E1816"/><path d="M58 156V132a16 16 0 0 1 32 0V156Z" fill="#0E7A5C"/><path d="M36 112h14M98 112h14" stroke="#FFCD00" stroke-width="3" stroke-linecap="round"/>',
+  nhatrang: '<linearGradient id="ca-nhatrang" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5FA8F5"/><stop offset="1" stop-color="#2F7FE0"/></linearGradient><rect width="148" height="188" fill="url(#ca-nhatrang)"/><circle cx="38" cy="48" r="32" fill="#FFF6DE" opacity=".18"/><circle cx="38" cy="48" r="19" fill="#FFE066"/><ellipse cx="108" cy="30" rx="18" ry="5" fill="#FFF6DE" opacity=".4"/><rect y="104" width="148" height="84" fill="#1A4A94"/><path d="M106 50V104" stroke="#FFF6DE" stroke-width="2.5"/><polygon points="108,52 108,100 134,100" fill="#FFF6DE"/><polygon points="104,62 104,100 84,100" fill="#FFE066"/><path d="M80 104H132L124 115H90Z" fill="#FFF6DE"/><path d="M0 126Q18.5 118 37 126T74 126T111 126T148 126" fill="none" stroke="#FFF6DE" stroke-opacity=".55" stroke-width="3"/><path d="M0 142Q18.5 134 37 142T74 142T111 142T148 142" fill="none" stroke="#FFF6DE" stroke-opacity=".3" stroke-width="3"/>',
+  phuquoc: '<linearGradient id="ca-phuquoc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD36B"/><stop offset="1" stop-color="#E8503A"/></linearGradient><rect width="148" height="188" fill="url(#ca-phuquoc)"/><circle cx="84" cy="98" r="46" fill="#FFF6DE" opacity=".22"/><circle cx="84" cy="98" r="28" fill="#FFF1C2"/><rect y="98" width="148" height="90" fill="#0B6B66"/><path d="M62 106H106M68 114H100M74 123H94" stroke="#FFF1C2" stroke-width="3" stroke-linecap="round" opacity=".7"/><ellipse cx="28" cy="152" rx="28" ry="6" fill="#2A1810"/><path d="M28 152Q32 112 44 78" fill="none" stroke="#2A1810" stroke-width="5" stroke-linecap="round"/><path d="M44 78Q26 62 6 72M44 78Q34 52 14 48M44 78Q52 50 72 46M44 78Q64 62 84 70M44 78Q58 78 68 92" fill="none" stroke="#1B1410" stroke-width="4" stroke-linecap="round"/>',
+  hanoi: '<linearGradient id="ca-hanoi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD98A"/><stop offset="1" stop-color="#F08A4B"/></linearGradient><rect width="148" height="188" fill="url(#ca-hanoi)"/><circle cx="112" cy="40" r="22" fill="#FFF6DE" opacity=".5"/><rect y="116" width="148" height="72" fill="#2D7A5E"/><path d="M10 0Q4 24 14 46M22 0Q16 28 26 54M34 0Q30 22 38 40" fill="none" stroke="#1F7A4F" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="74" cy="116" rx="32" ry="6" fill="#1E3A2C"/><rect x="62" y="92" width="24" height="24" fill="#F3E7CF"/><polygon points="57,92 91,92 85,82 63,82" fill="#B3261E"/><rect x="65" y="70" width="18" height="12" fill="#F3E7CF"/><polygon points="61,70 87,70 81,62 67,62" fill="#B3261E"/><path d="M74 62V52" stroke="#B3261E" stroke-width="2"/><path d="M68 108V100a3 3 0 0 1 6 0V108ZM78 108V100a3 3 0 0 1 6 0V108Z" fill="#7A4A1C"/><rect x="62" y="124" width="24" height="24" fill="#F3E7CF" opacity=".22"/><path d="M98 116Q124 92 150 116" fill="none" stroke="#C4261C" stroke-width="5"/>',
+  halong: '<linearGradient id="ca-halong" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6FD0DC"/><stop offset="1" stop-color="#C9F0EA"/></linearGradient><rect width="148" height="188" fill="url(#ca-halong)"/><circle cx="118" cy="34" r="20" fill="#FFF6DE" opacity=".5"/><circle cx="118" cy="34" r="12" fill="#FFF6DE"/><path d="M-4 120Q10 70 22 84Q30 60 46 120ZM108 120Q126 78 152 120Z" fill="#4FA7A1"/><path d="M52 120Q74 40 94 78Q104 64 122 120Z" fill="#2C6E6A"/><rect y="118" width="148" height="70" fill="#0F7C93"/><path d="M0 134Q18.5 128 37 134T74 134T111 134T148 134" fill="none" stroke="#C9F0EA" stroke-opacity=".5" stroke-width="3"/><path d="M20 134H62L56 144H26Z" fill="#3A2418"/><polygon points="42,104 42,132 62,132" fill="#DA251D"/><polygon points="38,112 38,132 24,132" fill="#F4BE3E"/>',
+  hcmc: '<linearGradient id="ca-hcmc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4B3FB8"/><stop offset="1" stop-color="#F0728A"/></linearGradient><rect width="148" height="188" fill="url(#ca-hcmc)"/><circle cx="116" cy="38" r="16" fill="#FFF3D0"/><g fill="#1B1745"><rect x="6" y="94" width="22" height="48"/><rect x="30" y="80" width="18" height="62"/><rect x="50" y="106" width="20" height="36"/><path d="M68 142L70 76Q74 40 80 76L82 142Z"/><rect x="86" y="92" width="20" height="50"/><rect x="108" y="78" width="16" height="64"/><rect x="126" y="102" width="22" height="40"/></g><rect x="73" y="62" width="8" height="3" fill="#FFD98A"/><g fill="#FFD98A"><rect x="10" y="102" width="4" height="4"/><rect x="18" y="114" width="4" height="4"/><rect x="34" y="92" width="4" height="4"/><rect x="40" y="108" width="4" height="4"/><rect x="90" y="102" width="4" height="4"/><rect x="98" y="116" width="4" height="4"/><rect x="112" y="90" width="4" height="4"/><rect x="130" y="112" width="4" height="4"/><rect x="74" y="96" width="3" height="3"/></g><rect y="142" width="148" height="46" fill="#120F33"/><path d="M12 150H60M80 150H130M24 158H50M90 158H118" stroke="#FFD98A" stroke-width="2" opacity=".35"/>',
+  dalat: '<linearGradient id="ca-dalat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#A7DCC8"/><stop offset="1" stop-color="#F6EBC9"/></linearGradient><rect width="148" height="188" fill="url(#ca-dalat)"/><circle cx="108" cy="46" r="30" fill="#FFF6DE" opacity=".3"/><circle cx="108" cy="46" r="16" fill="#FFF6DE"/><path d="M0 108Q40 78 80 100T148 90V188H0Z" fill="#7DB89A"/><path d="M0 126Q50 100 100 118T148 110V188H0Z" fill="#3F8F6B"/><g fill="#0E5A3A"><polygon points="24,64 12,92 36,92"/><polygon points="24,78 8,112 40,112"/><polygon points="24,94 2,134 46,134"/><rect x="21" y="134" width="6" height="12"/><polygon points="64,92 56,110 72,110"/><polygon points="64,102 52,126 76,126"/><rect x="62" y="126" width="4" height="8"/><polygon points="120,72 108,100 132,100"/><polygon points="120,86 104,120 136,120"/><polygon points="120,102 98,142 142,142"/><rect x="117" y="142" width="6" height="12"/></g>'
+};
+function cityArt(id) {
+  return CITY_ART[id] ? '<svg viewBox="0 0 148 188" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + CITY_ART[id] + '</svg>' : '';
+}
+function cityRail(c) {
+  return '<div class="city-rail" role="group" aria-label="' + esc(t('city_title')) + '">' + CITIES.map(function (o) {
+    var on = o.id === c.id, cn = cityCounts(o.id);
+    return '<button type="button" data-action="city-pick" data-value="' + o.id + '" aria-pressed="' + on + '" class="city-card">' + cityArt(o.id) + '<span class="shade" aria-hidden="true"></span>' +
+      '<span class="txt"><span class="block text-[18px] font-bold leading-6">' + esc(L(o.name)) + '</span><span class="block vi italic text-[11.5px] leading-[15px] text-white/80">' + esc(o.vi.split(' (')[0]) + '</span>' +
+      '<span class="inline-block mt-2 px-2 py-[3px] rounded-full bg-white/20 text-[10.5px] font-bold leading-tight tabular">' + esc(tf('ci_count', cn)) + '</span></span></button>';
+  }).join('') + '</div>';
+}
+/* put the open city's card in view (the cards are drawn again whenever the tab is) */
+function railCenter() {
+  var r = document.querySelector('.city-rail'); if (!r || !r.clientWidth) return;
+  var on = r.querySelector('[aria-pressed="true"]'); if (!on) return;
+  r.scrollLeft = Math.max(0, on.offsetLeft - (r.clientWidth - on.offsetWidth) / 2);
 }
 function viewExp() {
   var head = expViewSeg();
@@ -3603,7 +3697,7 @@ function viewExp() {
     '<p class="text-xs text-foreground-500">' + esc(t('eat_desc')) + '</p>' +
     '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + eats.map(function (x) { return eatCard(x); }).join('') + '</div>' +
     '<p class="text-[11px] text-foreground-400 leading-relaxed">' + esc(t('eat_note')) + '</p></div>' : '';
-  return '<section class="space-y-6">' + head + cityGuide(c) + spotBox + eatBox +
+  return '<section class="space-y-6">' + quickPhrases() + head + cityRail(c) + cityGuide(c) + spotBox + eatBox +
     '<div id="exp-list" class="scroll-mt-32 bg-background-100 p-5 rounded-2xl border border-background-200 space-y-3">' +
     '<h3 class="font-heading font-bold text-foreground-950 text-base flex items-center gap-2"><span aria-hidden="true">' + c.emoji + '</span>' + esc(tf('exp_list', { city: L(c.name) })) + ' <span class="text-xs text-foreground-400 tabular">' + mine.length + '</span></h3>' +
     '<div class="flex flex-wrap items-center justify-between gap-3"><div class="flex flex-wrap gap-2">' + chips + '</div>' + toneSeg() + '</div></div>' +
@@ -3985,7 +4079,7 @@ var CLS = {
   pillOff: 'text-foreground-500 hover:text-foreground-900',
   toneOn: 'bg-primary-500 text-background-50', langOn: 'bg-accent-500 text-background-50',
   tab: 'tab-d tab-sign whitespace-nowrap cursor-pointer transition-colors', tabOn: 'is-on', tabOff: '',
-  mtab: 'tab-m flex flex-col items-center gap-1 text-[10px] px-2 py-0.5 rounded-lg transition-colors cursor-pointer',
+  mtab: 'tab-m flex flex-col items-center gap-[3px] text-[10.5px] px-1 py-0.5 rounded-lg transition-colors cursor-pointer',
   mOn: 'is-on', mOff: 'text-foreground-400'
 };
 /* dark (default) or light colours: the tokens in input.css switch on <html data-theme> */
@@ -4004,7 +4098,8 @@ function applyStatic() {
   applyTheme();
   $$('[data-i18n]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i18n')); });
   $$('[data-i18n-title]').forEach(function (el) { el.title = t(el.getAttribute('data-i18n-title')); });
-  $$('[data-i18n-ph]').forEach(function (el) { el.placeholder = t(el.getAttribute('data-i18n-ph')); });
+  var phoneW = window.matchMedia && window.matchMedia('(max-width: 559px)').matches;
+  $$('[data-i18n-ph]').forEach(function (el) { var k = el.getAttribute('data-i18n-ph'); el.placeholder = t(phoneW && k === 'searchPh' ? 'searchPhShort' : k); });
   $$('[data-i18n-aria]').forEach(function (el) { el.setAttribute('aria-label', t(el.getAttribute('data-i18n-aria'))); });
   $$('[data-action="lang"]').forEach(function (b) { var on = b.getAttribute('data-value') === state.lang; b.className = CLS.pill + ' ' + (on ? CLS.langOn : CLS.pillOff); b.setAttribute('aria-pressed', on); });
   $$('.tab-d').forEach(function (b) { var on = b.getAttribute('data-value') === state.tab && !state.query; b.className = CLS.tab + ' sign-' + b.getAttribute('data-sign') + ' ' + (on ? CLS.tabOn : CLS.tabOff); if (on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
@@ -4028,6 +4123,7 @@ function renderMain() {
   else html = viewPhrases();
   main.innerHTML = html;
   hydrate(main);
+  railCenter();
   if (state.tab === 'reviews' && !state.query) rvEnsure();
   if (auth.providers.length) loadReviewCounts();
 }
@@ -4416,6 +4512,16 @@ document.addEventListener('click', function (e) {
     case 'copy': copyText(el.getAttribute('data-text')); break;
     case 'bookmark': toggleBm(el.getAttribute('data-id')); break;
     case 'phrase-cat': state.phraseCat = v; renderMain(); break;
+    case 'phrase-go':
+      state.phraseCat = v; setTab('phrases');
+      var pc = document.querySelector('#main [data-action="phrase-cat"]');
+      if (pc) { var ph = $('.sticky'), py = pc.getBoundingClientRect().top + window.pageYOffset - (ph ? ph.offsetHeight : 0) - 16; window.scrollTo({ top: Math.max(0, py), behavior: reduceMotion() ? 'auto' : 'smooth' }); }
+      break;
+    case 'city-pick':
+      state.mapPop = null;
+      if (state.city !== v) { state.city = v; store.set('city', v); state.expTime = 'all'; renderMain(); } else refreshMap();
+      var ch3 = document.getElementById('city-head'); if (ch3) ch3.scrollIntoView({ behavior: reduceMotion() ? 'auto' : 'smooth', block: 'start' });
+      break;
     case 'exp-time': state.expTime = v; renderMain(); break;
     case 'exp-view': state.expView = v; store.set('expView', v); renderMain(); break;
     case 'gift-cat': state.giftCat = v; renderMain(); break;
@@ -5000,6 +5106,7 @@ function paintFrame(c, sc, t) {
 
 function drawHero() {
   var c = document.getElementById('hero-canvas'); if (!c || !c.getContext) return;
+  if (!c.offsetParent) { HERO.scene = null; return; } /* phones show the lantern-town scene instead: no canvas work */
   var night = state.theme !== 'light';
   c.setAttribute('aria-label', t(night ? 'heroAlt' : 'heroAltDay'));
   var rect = c.getBoundingClientRect();

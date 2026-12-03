@@ -73,8 +73,9 @@ Finish with one line stating the won rate saved and how many other currencies we
 - **말투:** 사용자와는 한국어로, 짧고 쉬운 말로 이야기해요. 화면 문구도 같은 말투(해요체)예요.
 - **Claude 클라우드 작업 환경의 제약 (2026년 11월 기준):** npm과 이미지 사이트가 막혀 있어서 앱(Capacitor) 빌드는 GitHub Actions에서 해요. GitHub Secrets API도 막혀 있어서 비밀값 등록은 사용자가 해요. `git clone`/`push`와 `gh api`의 Actions 기록 조회는 돼요.
 
-## 6. 최근 작업 (2026년 10월 말~11월)
+## 6. 최근 작업 (2026년 10월 말~12월)
 
+- 휴대폰 첫 화면 새 디자인(2026-12-03, 폭 559px 이하): 등불 마을 그림(`.hero-scene`, 어두운 화면은 밤·밝은 화면은 아침, 색은 `--hm-*`), 왼쪽 정렬 제목, 알약 모양 검색창, '상황별 바로 말하기' 버튼 4개(`quickPhrases()`, 누르면 회화 탭의 그 분류로 가요), 알약 탭, 그림 도시 카드(`CITY_ART`, `cityRail()`), 떠 있는 하단바(`.m-nav`). 폭이 560px 이상이면 예전 캔버스 히어로와 3×3 도시 버튼이 그대로예요. 시안은 Claude 디자인 페이지의 'F 등불 마을'이에요.
 - 첫 화면 그림(히어로): 투본강 건너편에서 본 호이안. 밝은 화면은 아침, 어두운 화면은 보름달 밤(등불 배, 강에 띄운 연꽃 촛불). 캔버스로 직접 그리고 움직여요(`buildRiver`, `drawSampan`, `paintFrame`). 예전의 저녁 거리 그림은 커밋 `b1d13fb`(마지막으로 들어 있던 버전)에서 꺼낼 수 있어요.
 - 스토어 앱: Capacitor 8, 앱 ID `io.github.hyeong030825.vietnamguide`, 로그인·후기·통계 없는 오프라인 앱. 안드로이드 APK·AAB와 iOS 시뮬레이터 빌드는 성공했어요.
 - 공항 그랩 타는 곳 (2026-11-08): 노이바이는 2026-08-03부터 주차장 P1/P7, 다낭은 6~7번 자리, 떤선녓은 주차장.
@@ -85,5 +86,4 @@ Finish with one line stating the won rate saved and how many other currencies we
 ## 7. 남은 일
 
 - **스토어 출시:** [docs/app-store-guide.md](docs/app-store-guide.md) 순서대로. 개발자 계정 가입과 비밀값 등록은 사용자가 해야 해요. iOS의 TestFlight 업로드는 애플 비밀값이 아직 없어서 실제로 돌려 보지 못했어요. 처음 돌릴 때 실패하면 Actions 기록을 보고 고쳐요.
-- **휴대폰 첫 화면:** 아래쪽 큰 배가 검색창에 많이 가려져요. 더 다듬을 수 있어요.
 - **정기 확인:** 트래블카드 조건, 관광지 휴관·운영 시간(README의 Sights 메모), 공항 픽업 규칙처럼 자주 바뀌는 정보.
