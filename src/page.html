@@ -5201,7 +5201,7 @@ function drawRopes() {
   var sec = svg.parentNode.getBoundingClientRect(), box = wrap.offsetParent.getBoundingClientRect();
   var W = Math.round(sec.width), H = Math.round(sec.height);
   var l = box.left - sec.left + wrap.offsetLeft, t = box.top - sec.top + wrap.offsetTop, r = l + wrap.offsetWidth, b = t + wrap.offsetHeight;
-  var px = Math.max(18, W * 0.035), posts = W >= 640 && l - px > 48;
+  var px = Math.max(18, W * 0.035), posts = l - px > (W >= 640 ? 48 : 24);
   var L = posts ? px : 0, R = posts ? W - px : W;
   var f = function (n) { return Math.round(n * 10) / 10; };
   var rope = function (x1, y1, x2, y2) {
@@ -5210,7 +5210,7 @@ function drawRopes() {
   };
   var out = '';
   if (posts) {
-    var top = Math.max(6, t - 48), foot = H * 0.97; /* down to the street */
+    var paint = document.querySelector('.hero-paint'), top = Math.max(6, t - 48), foot = (paint ? paint.offsetHeight : H) * 0.97; /* down to the street */
     [L, R].forEach(function (x) {
       out += '<rect class="post" x="' + f(x - 3.5) + '" y="' + f(top) + '" width="7" height="' + f(foot - top) + '" rx="2"/>' +
         '<rect class="post" x="' + f(x - 17) + '" y="' + f(top + 12) + '" width="34" height="4" rx="1"/>' +
