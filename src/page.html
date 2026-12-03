@@ -153,7 +153,7 @@ var T = {
     siteLang: '사이트 언어', themeToLight: '밝은 화면으로 보기', themeToDark: '어두운 화면으로 보기', toastLight: '밝은 화면으로 바꿨어요', toastDark: '어두운 화면으로 바꿨어요', polite: '존댓말', casual: '반말',
     deck: '단어장 카드', bookmarksTitle: '북마크 모아보기',
     tab_exp: '문화체험', mtab_exp: '문화체험', tab_reviews: '여행 후기', mtab_reviews: '후기',
-    qp_title: '상황별 바로 말하기', qp_all: '회화 전체', qp_food: '식당에서', qp_cafe: '카페에서', qp_move: '택시 탈 때', qp_help: '급할 때',
+    qp_eats: '{city} 현지인 맛집 {n}곳 보기', qp_title: '상황별 바로 말하기', qp_all: '회화 전체', qp_food: '식당에서', qp_cafe: '카페에서', qp_move: '택시 탈 때', qp_help: '급할 때',
     ev_city: '도시별 여행', city_title: '도시별 여행 정보', city_desc: '도시를 고르면 여행 정보를 한눈에 보고, 관광지·맛집·체험으로 바로 넘어갈 수 있어요.',
     q_fly: '인천 직항', q_airport: '공항 → 시내', q_best: '여행하기 좋은 때', q_rain: '우기', q_days: '추천 일정', q_stay: '숙소 추천 지역',
     ci_more: '가는 법·날씨·숙소·이동·알아 둘 점 자세히 보기', map_go: '가이드 보기', map_hint: '지도에서 도시를 누르면 가이드로 바로 갈 수 있어요.', map_alt: '베트남 지도와 여행 도시', jump_spots: '관광지', jump_eats: '현지인 맛집', jump_exp: '대표 체험', jump_food: '꼭 먹어 볼 음식', card_more: '자세히', card_less: '접기',
@@ -371,7 +371,7 @@ var T = {
     siteLang: 'Site language', themeToLight: 'Switch to light mode', themeToDark: 'Switch to dark mode', toastLight: 'Light mode on', toastDark: 'Dark mode on', polite: 'Formal', casual: 'Casual',
     deck: 'Flashcards', bookmarksTitle: 'Bookmarks',
     tab_exp: 'Culture & Experiences', mtab_exp: 'Explore', tab_reviews: 'Trip Reviews', mtab_reviews: 'Reviews',
-    qp_title: 'Say it by situation', qp_all: 'All phrases', qp_food: 'Restaurant', qp_cafe: 'Café', qp_move: 'Taxi', qp_help: 'Help!',
+    qp_eats: 'See {n} local eats in {city}', qp_title: 'Say it by situation', qp_all: 'All phrases', qp_food: 'Restaurant', qp_cafe: 'Café', qp_move: 'Taxi', qp_help: 'Help!',
     ev_city: 'City guides', city_title: 'City travel guides', city_desc: 'Pick a city for the essentials at a glance, then jump to its sights, local eats and things to do.',
     q_fly: 'Nonstop from Seoul', q_airport: 'Airport → town', q_best: 'Best time', q_rain: 'Rainy season', q_days: 'Typical trip', q_stay: 'Where to stay',
     ci_more: 'More: getting there, weather, stays, getting around and tips', map_go: 'Open guide', map_hint: 'Tap a city on the map to jump to its guide.', map_alt: 'Map of Vietnam with the guide cities', jump_spots: 'Sights', jump_eats: 'Local eats', jump_exp: 'Things to do', jump_food: 'Must-try food', card_more: 'More', card_less: 'Less',
@@ -3678,13 +3678,13 @@ function cityGuide(c) {
     '<div class="px-3 pb-3 space-y-3"><div class="grid grid-cols-1 md:grid-cols-2 gap-2">' + info + '</div>' +
     (tips ? '<div class="space-y-2"><p class="text-xs font-bold text-foreground-400">' + esc(t('exp_tips')) + '</p><ul class="space-y-2">' + tips + '</ul></div>' : '') + '</div></details>';
   var count = function (arr) { return arr.filter(function (x) { return x.city === c.id; }).length; };
-  var jump = function (id, emoji, label, n) {
-    return '<button type="button" data-action="jump" data-value="' + id + '" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-background-50 hover:bg-background-200 border border-background-200 text-xs font-bold text-foreground-900 cursor-pointer transition-colors whitespace-nowrap"><span aria-hidden="true">' + emoji + '</span>' + esc(label) +
+  var jump = function (id, emoji, label, n, hot) {
+    return '<button type="button" data-action="jump" data-value="' + id + '" class="flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-xs font-bold cursor-pointer transition-colors whitespace-nowrap ' + (hot ? 'bg-accent-500/15 hover:bg-accent-500/25 border-accent-500/40 text-accent-400' : 'bg-background-50 hover:bg-background-200 border-background-200 text-foreground-900') + '"><span aria-hidden="true">' + emoji + '</span>' + esc(label) +
       (n ? '<span class="text-foreground-400 tabular">' + n + '</span>' : '') + '<i class="ri-arrow-down-line text-foreground-400"></i></button>';
   };
   /* only sections the city has (Hạ Long has no eatery list yet) */
   var nS = count(SPOTS), nE = count(EATS), nX = count(EXPERIENCES);
-  var jumps = '<div class="flex gap-2 overflow-x-auto custom-scrollbar pb-1 -mx-1 px-1">' + (nS ? jump('spot-list', '📍', t('jump_spots'), nS) : '') + (nE ? jump('eat-list', '🍲', t('jump_eats'), nE) : '') +
+  var jumps = '<div class="flex flex-wrap gap-2">' + (nE ? jump('eat-list', '🍲', t('jump_eats'), nE, true) : '') + (nS ? jump('spot-list', '📍', t('jump_spots'), nS) : '') +
     (nX ? jump('exp-list', c.emoji, t('jump_exp'), nX) : '') + jump('city-eats', '🍜', t('jump_food'), c.eats.length) + '</div>';
   var eats = c.eats.map(function (e) {
     var body = '<span class="flex flex-wrap items-baseline gap-x-1.5"><span class="vi text-sm font-bold text-accent-400">' + esc(e.vi) + '</span>' +
@@ -3711,13 +3711,14 @@ function cityGuide(c) {
     '</div>';
 }
 /* ---- phone home: situation shortcuts (enamel plates) and the sideways city list ---- */
-function quickPhrases() {
+function quickPhrases(c, nEats) {
   var items = [['food', 'yellow', 'QUÁN ĂN'], ['cafe', 'green', 'CÀ PHÊ'], ['move', 'blue', 'TAXI'], ['help', 'red', 'CẤP CỨU']];
   return '<div class="qp"><div class="qp-head"><h2 class="qp-title">' + esc(t('qp_title')) + '</h2>' +
     '<button type="button" data-action="tab" data-value="phrases" class="qp-all"><span>' + esc(t('qp_all')) + '</span><i class="ri-arrow-right-s-line text-base"></i></button></div>' +
     '<div class="qp-grid">' + items.map(function (it) {
       return '<button type="button" data-action="phrase-go" data-value="' + it[0] + '" class="qp-tile sign-' + it[1] + '"><span class="qp-vi" aria-hidden="true">' + it[2] + '</span><span>' + esc(t('qp_' + it[0])) + '</span></button>';
-    }).join('') + '</div></div>';
+    }).join('') + '</div>' +
+    (nEats ? '<button type="button" data-action="jump" data-value="eat-list" class="qp-eats sign-red"><span class="qp-eats-ic" aria-hidden="true">🍲</span><span class="qp-eats-tx"><span class="qp-vi" aria-hidden="true">QUÁN NGON</span><span class="qp-eats-t">' + esc(tf('qp_eats', { city: L(c.name).split(' · ')[0], n: nEats })) + '</span></span><i class="ri-arrow-right-down-line text-xl"></i></button>' : '') + '</div>';
 }
 function cityRail(c) {
   return '<div class="city-rail" role="group" aria-label="' + esc(t('city_title')) + '">' + CITIES.map(function (o) { return cityListCard(o, c, 'city-pick'); }).join('') + '</div>';
@@ -3750,12 +3751,12 @@ function viewExp() {
   var eats = EATS.filter(function (x) { return x.city === c.id; });
   /* "하노이 · 하롱베이" → "하노이" unless an eatery is in the second place (호이안) */
   var eatCity = eats.some(function (x) { return x.area; }) ? L(c.name) : L(c.name).split(' · ')[0];
-  var eatBox = eats.length ? '<div id="eat-list" class="scroll-mt-32 bg-background-100 p-5 rounded-2xl border border-background-200 space-y-3">' +
-    '<h3 class="font-heading font-bold text-foreground-950 text-base flex items-center gap-2"><span aria-hidden="true">🍲</span>' + esc(tf('eat_list', { city: eatCity })) + ' <span class="text-xs text-foreground-400 tabular">' + eats.length + '</span></h3>' +
+  var eatBox = eats.length ? '<div id="eat-list" class="scroll-mt-32 bg-background-100 p-5 rounded-2xl border border-accent-500/50 space-y-3">' +
+    '<h3 class="font-heading font-bold text-foreground-950 text-base flex items-center gap-2"><span aria-hidden="true">🍲</span>' + esc(tf('eat_list', { city: eatCity })) + ' <span class="text-xs text-foreground-400 tabular">' + eats.length + '</span><span class="eat-plate sign-red" aria-hidden="true">QUÁN NGON</span></h3>' +
     '<p class="text-xs text-foreground-500">' + esc(t('eat_desc')) + '</p>' +
     '<div class="grid grid-cols-1 md:grid-cols-2 gap-3">' + eats.map(function (x) { return eatCard(x); }).join('') + '</div>' +
     '<p class="text-[11px] text-foreground-400 leading-relaxed">' + esc(t('eat_note')) + '</p></div>' : '';
-  return '<section class="space-y-6">' + quickPhrases() + head + cityGuide(c) + spotBox + eatBox +
+  return '<section class="space-y-6">' + quickPhrases(c, eats.length) + head + cityGuide(c) + eatBox + spotBox +
     '<div id="exp-list" class="scroll-mt-32 bg-background-100 p-5 rounded-2xl border border-background-200 space-y-3">' +
     '<h3 class="font-heading font-bold text-foreground-950 text-base flex items-center gap-2"><span aria-hidden="true">' + c.emoji + '</span>' + esc(tf('exp_list', { city: L(c.name) })) + ' <span class="text-xs text-foreground-400 tabular">' + mine.length + '</span></h3>' +
     '<div class="flex flex-wrap items-center justify-between gap-3"><div class="flex flex-wrap gap-2">' + chips + '</div>' + toneSeg() + '</div></div>' +

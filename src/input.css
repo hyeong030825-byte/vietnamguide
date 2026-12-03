@@ -317,6 +317,15 @@ html.is-app #modal-root > .fixed { padding-top: env(safe-area-inset-top, 0px); }
 .qp-tile:active { transform: scale(.96); }
 .qp-vi { font-family: Anton, "Be Vietnam Pro", sans-serif; font-weight: 400; font-size: 11px; letter-spacing: .1em; color: rgb(var(--si) / .85); }
 
+.qp-eats { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 10px; padding: 12px 14px; text-align: left; cursor: pointer;
+  border-radius: 3px; border: 1.5px solid rgb(var(--sb)); background: rgb(var(--sb)); color: rgb(var(--si));
+  box-shadow: 0 0 0 3px rgb(var(--sb) / .22), 0 8px 18px -10px rgb(var(--sb)); transition: transform .12s; }
+.qp-eats::before { content: ""; position: absolute; inset: 3px; border: 1px solid rgb(var(--si) / .5); border-radius: 2px; pointer-events: none; }
+.qp-eats:active { transform: scale(.98); }
+.qp-eats-ic { font-size: 26px; line-height: 1; }
+.qp-eats-tx { display: flex; flex: 1; min-width: 0; flex-direction: column; gap: 2px; }
+.qp-eats-t { font-size: 14.5px; font-weight: 800; line-height: 1.25; }
+
 /* city list (phones only): the same city cards as the desktop list, scrolling sideways */
 .city-rail { position: relative; display: flex; gap: 10px; overflow-x: auto; margin: 0 -1.25rem; padding: 2px 1.25rem 8px; scroll-snap-type: x mandatory; scroll-padding-left: 1.25rem; scrollbar-width: none; }
 .city-rail::-webkit-scrollbar { display: none; }
@@ -336,3 +345,6 @@ html.is-app #modal-root > .fixed { padding-top: env(safe-area-inset-top, 0px); }
   .hero .banner-wrap { margin: 0 auto; }
   .hero .hero-search { margin-top: auto; width: 100%; }
 }
+
+/* local eats box: a small red shop sign in its header */
+.eat-plate { margin-left: auto; padding: 2px 9px; border-radius: 3px; background: rgb(var(--sb)); color: rgb(var(--si)); font-family: Anton, "Be Vietnam Pro", sans-serif; font-size: 11px; font-weight: 400; letter-spacing: .1em; box-shadow: 0 0 0 2px rgb(var(--sb) / .22); }
