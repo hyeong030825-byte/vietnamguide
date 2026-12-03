@@ -332,18 +332,26 @@ html.is-app #modal-root > .fixed { padding-top: env(safe-area-inset-top, 0px); }
 .city-rail > button { flex: none; width: 224px; scroll-snap-align: start; }
 @media (min-width: 560px) { .qp, .city-rail { display: none; } }
 
-/* phone hero: the painting stays visible. The red banner hangs over its top edge, the
-   description is dropped, and the search bar sits below the picture instead of on it. */
+/* phone hero: the headline is plain lettering on the page above the painting, so nothing covers the picture.
+   The painting sits under it at full width and the search bar under that. The ropes and the red cloth are desktop-only. */
 @media (max-width: 559px) {
-  .hero { border-bottom: 0; }
-  .hero .hero-body { display: flex; flex-direction: column; min-height: 384px; padding: 28px 16px 14px; }
-  /* narrower banner, one phrase per line, so the ropes and posts show like on the desktop */
-  .hero .banner { font-size: 1.4rem; line-height: 1.3; padding: .8rem 1.6rem .75rem; }
-  .hero .banner .ht { display: block; }
-  .hero .hero-paint { bottom: 76px; height: auto; }
-  .hero .hero-desc { display: none; }
-  .hero .banner-wrap { margin: 0 auto; }
-  .hero .hero-search { margin-top: auto; width: 100%; }
+  .hero { display: flex; flex-direction: column; border-bottom: 0; }
+  .hero .hero-body { display: contents; }
+  #hero-ropes, .hero .hero-desc { display: none; }
+  .hero .banner-wrap { order: 1; width: 100%; max-width: none; margin: 0; padding: 18px 16px 14px; animation: none; text-align: left; }
+  .hero .banner { padding: 0; background: none; clip-path: none; filter: none; text-shadow: none; text-align: left;
+    font-size: 27px; line-height: 1.32; letter-spacing: -.01em; color: rgb(var(--fg-950)); }
+  html[lang="en"] .hero .banner { font-size: 29px; line-height: 1.2; letter-spacing: .01em; }
+  :root[data-theme="light"] .hero .banner { filter: none; }
+  .hero .banner .ht { display: inline-block; }
+  .hero .banner .ht:nth-child(3) { color: rgb(var(--st-yellow)); }
+  :root[data-theme="light"] .hero .banner .ht:nth-child(3) { color: rgb(var(--sign-red)); }
+  /* a small red shop-sign tag above the lettering */
+  .hero .banner::before { content: "XIN CHÀO VIỆT NAM"; display: block; width: fit-content; margin-bottom: 10px; padding: 3px 10px 2px; border-radius: 3px;
+    background: rgb(var(--sign-red)); color: rgb(var(--sign-yellow)); font-family: Anton, "Be Vietnam Pro", sans-serif; font-size: 11px; line-height: 1.4; letter-spacing: .14em; text-shadow: none;
+    box-shadow: inset 0 0 0 2px rgb(var(--sign-red)), inset 0 0 0 3px rgb(var(--sign-yellow) / .5); }
+  .hero .hero-paint { position: relative; inset: auto; order: 2; width: 100%; height: 250px; }
+  .hero .hero-search { order: 3; width: calc(100% - 32px); margin: 8px 16px 18px; }
 }
 
 /* local eats box: a small red shop sign in its header */
