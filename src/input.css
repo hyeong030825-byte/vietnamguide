@@ -215,10 +215,13 @@ html[lang="en"] .banner { font-family: Anton, "Be Vietnam Pro", sans-serif; lett
 .tab-sign.is-on .tab-vi { color: rgb(var(--si) / .85); }
 .tab-sign.is-on::before { content: ""; position: absolute; inset: 3px; border: 1px solid rgb(var(--si) / .5); border-radius: 2px; pointer-events: none; }
 
-/* phone tab bar: the open tab takes its sign colour, with a painted bar on top */
-.tab-m { position: relative; }
-.tab-m.is-on { color: rgb(var(--st)); font-weight: 700; }
-.tab-m.is-on::before { content: ""; position: absolute; top: -7px; left: 22%; right: 22%; height: 3px; border-radius: 0 0 2px 2px; background: rgb(var(--sb)); }
+/* phone tab bar: six small signs like the desktop tabs; the open one is lit */
+.tab-m { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; height: 50px; padding: 0 2px;
+  border: 1.5px solid rgb(var(--st) / .35); border-radius: 3px; color: rgb(var(--fg-600)); font-size: 10.5px; font-weight: 700; line-height: 1.15; white-space: nowrap; }
+.tab-m .tab-vi { font-family: Anton, "Be Vietnam Pro", sans-serif; font-weight: 400; font-size: 8.5px; letter-spacing: .06em; color: rgb(var(--st)); }
+.tab-m.is-on { background: rgb(var(--sb)); border-color: rgb(var(--sb)); color: rgb(var(--si)); box-shadow: 0 0 0 2px rgb(var(--sb) / .22); }
+.tab-m.is-on .tab-vi { color: rgb(var(--si) / .85); }
+.tab-m.is-on::before { content: ""; position: absolute; inset: 2px; border: 1px solid rgb(var(--si) / .5); border-radius: 2px; pointer-events: none; }
 
 /* folded city cards: the summary line is clamped to two lines until the card opens */
 details.fold:not([open]) .fold-line { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -294,93 +297,39 @@ html.is-app .app-sbar { display: block; position: fixed; top: 0; left: 0; right:
   z-index: 70; background: rgb(var(--bg-50)); pointer-events: none; }
 html.is-app #modal-root > .fixed { padding-top: env(safe-area-inset-top, 0px); }
 
-/* ================= phone first screen (lantern-town scene, situation shortcuts, city cards, floating tab bar) ================= */
-/* scene colours: night in dark, morning in light (same token idea as the page: dark default, light under data-theme) */
-:root {
-  --hm-sky1: #0B0B26; --hm-sky2: #2A1B55; --hm-sky3: #B8503F; --hm-moon: #FFF3D0; --hm-halo: .08; --hm-crater: #CDBA8A;
-  --hm-far: #3A2A63; --hm-mid: #271B4C; --hm-mist: #B9A0E8; --hm-string: #9A8576; --hm-lglow: .2; --hm-stars: 1;
-  --hm-fac1: #B06E22; --hm-fac2: #C98630; --hm-fac3: #9A5C1C; --hm-roof: #2A1810; --hm-ridge: #4A2E1E; --hm-door: #24150D; --hm-win: #FFD98A; --hm-quay: #2A1810;
-  --hm-riv1: #4A2C4F; --hm-riv2: #0E2231; --hm-streak: #FFD98A; --hm-cglow: .3; --hm-accent: 244 190 62;
-}
-:root[data-theme="light"] {
-  --hm-sky1: #9ED3E6; --hm-sky2: #FFE0B8; --hm-sky3: #FFB48F; --hm-moon: #FF7A59; --hm-halo: .16; --hm-crater: #E2573A;
-  --hm-far: #FFC4A0; --hm-mid: #F5A589; --hm-mist: #FFFFFF; --hm-string: #8C6A52; --hm-lglow: .22; --hm-stars: 0;
-  --hm-fac1: #F7C45A; --hm-fac2: #F0A94A; --hm-fac3: #FAD57E; --hm-roof: #9A4528; --hm-ridge: #BF5C3A; --hm-door: #7A3A22; --hm-win: #7A3F25; --hm-quay: #9A4528;
-  --hm-riv1: #BFE6EE; --hm-riv2: #7DBFCF; --hm-streak: #FFFFFF; --hm-cglow: .35; --hm-accent: 163 31 23;
-}
-.hm-sky1 { stop-color: var(--hm-sky1); } .hm-sky2 { stop-color: var(--hm-sky2); } .hm-sky3 { stop-color: var(--hm-sky3); }
-.hm-riv1 { stop-color: var(--hm-riv1); } .hm-riv2 { stop-color: var(--hm-riv2); } .hm-page { stop-color: rgb(var(--bg-50)); }
-.hm-moon { fill: var(--hm-moon); } .hm-halo { fill: var(--hm-moon); opacity: var(--hm-halo); } .hm-crater { fill: var(--hm-crater); }
-.hm-far { fill: var(--hm-far); } .hm-mid { fill: var(--hm-mid); } .hm-mist { fill: var(--hm-mist); } .hm-string { stroke: var(--hm-string); }
-.hm-stars { opacity: var(--hm-stars); } .hm-lglow { opacity: var(--hm-lglow); } .hm-cglow { opacity: var(--hm-cglow); }
-.hm-fac1 { fill: var(--hm-fac1); } .hm-fac2 { fill: var(--hm-fac2); } .hm-fac3 { fill: var(--hm-fac3); }
-.hm-roof { fill: var(--hm-roof); } .hm-ridge { stroke: var(--hm-ridge); } .hm-door { fill: var(--hm-door); } .hm-win { fill: var(--hm-win); }
-.hm-quay { fill: var(--hm-quay); } .hm-streak { fill: var(--hm-streak); }
-.hm-ln-body { fill: currentColor; } .hm-cap { fill: var(--cap); } .hm-cap-l { stroke: var(--cap); }
-
-.hero-scene, .hero-eyebrow { display: none; }
-@keyframes hero-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
-
-@media (max-width: 559px) {
-  .hero { overflow: visible; border-bottom: 0; margin-bottom: 30px; }
-  .hero-paint, #hero-ropes, .hero-desc { display: none; }
-  .hero-scene { display: block; width: 100%; height: auto; aspect-ratio: 390 / 272; }
-  .hero > .hero-body { position: static; width: auto; max-width: none; margin: 0; padding: 0; text-align: left; }
-  .hero .banner-wrap { position: absolute; z-index: 5; left: 5.13%; top: 25%; margin: 0; max-width: none; animation: hero-in .6s ease .1s both; }
-  .hero-eyebrow { display: block; margin: 0 0 4px; font-family: Anton, "Be Vietnam Pro", sans-serif; font-size: 11px; line-height: 14px; letter-spacing: .2em; color: rgb(var(--hm-accent)); }
-  :root .hero .banner { padding: 0; background: none; clip-path: none; filter: none; text-align: left; color: rgb(var(--fg-950));
-    font-size: clamp(21px, 6.4vw, 30px); line-height: 1.12; letter-spacing: 0; text-shadow: 0 1px 12px rgb(5 4 20 / .55); }
-  :root[data-theme="light"] .hero .banner { text-shadow: none; }
-  .hero .banner .ht { display: block; }
-  .hero .banner .ht:last-child { color: rgb(var(--hm-accent)); }
-  .hero .hero-search { position: absolute; z-index: 10; left: 20px; right: 20px; top: calc(100% - 26px); max-width: none; margin: 0; border-radius: 999px; box-shadow: 0 12px 28px rgb(0 0 0 / .5); }
-  :root[data-theme="light"] .hero .hero-search { box-shadow: 0 12px 26px rgb(160 90 40 / .24); }
-  .hero #search { height: 52px; padding: 0 58px 0 20px; border-radius: 999px; font-size: 14px; }
-  .hero .hero-search > i.ri-search-line { left: auto; right: 7px; width: 38px; height: 38px; border-radius: 50%; font-size: 19px; color: #1B1410;
-    background: linear-gradient(135deg, #FFD65A, #E8A317); pointer-events: none; }
-  :root[data-theme="light"] .hero .hero-search > i.ri-search-line { color: #fff; background: linear-gradient(135deg, #E8503A, #B3261E); }
-  .hero #search-clear { right: 52px; }
-  #main { padding-top: 12px; }
+/* ================= phone: the desktop look (shop signs, painted hero) sized for a thumb ================= */
+/* bottom bar: six small shop signs like the desktop tabs, the open one lit (.tab-m rules above) */
+@media (max-width: 767px) {
+  .m-nav { gap: 6px; padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)); justify-content: stretch; }
 }
 
-/* situation shortcuts (phones only): four big buttons that open the phrase tab on that situation */
-.qp { margin-bottom: -8px; }
+/* situation shortcuts (phones only): four enamel plates that open the phrase tab on that situation */
 .qp-head { display: flex; align-items: center; justify-content: space-between; height: 44px; margin-top: -8px; }
+.qp { margin-bottom: -4px; }
 .qp-title { font-family: "Black Han Sans", "Noto Sans KR", sans-serif; font-weight: 400; font-size: 17px; line-height: 22px; color: rgb(var(--fg-950)); }
-.qp-all { display: flex; align-items: center; gap: 2px; height: 44px; padding: 0 0 0 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; color: rgb(var(--ac-400)); }
-:root[data-theme="light"] .qp-all { color: rgb(var(--pr-400)); }
-.qp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.qp-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-width: 0; height: 84px; padding: 0 2px; border-radius: 18px;
-  border: 1px solid rgb(var(--bg-200)); background: rgb(var(--bg-100)); color: rgb(var(--fg-900)); font-size: 12.5px; font-weight: 700; white-space: nowrap; cursor: pointer;
-  box-shadow: 0 8px 16px rgb(0 0 0 / .32); transition: transform .12s; }
-:root[data-theme="light"] .qp-tile { background: rgb(var(--bg-50)); border-color: rgb(240 228 210); box-shadow: 0 8px 16px rgb(160 100 40 / .14); }
+.qp-all { display: flex; align-items: center; gap: 2px; height: 44px; padding: 0 0 0 12px; font-size: 12.5px; font-weight: 700; cursor: pointer; color: rgb(var(--st-yellow)); }
+:root[data-theme="light"] .qp-all { color: rgb(var(--st-red)); }
+.qp-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.qp-tile { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-width: 0; height: 76px; padding: 0 2px;
+  border-radius: 3px; border: 1.5px solid rgb(var(--sb)); background: rgb(var(--sb)); color: rgb(var(--si)); font-size: 13px; font-weight: 800; line-height: 1.15; white-space: nowrap; cursor: pointer;
+  box-shadow: 0 0 0 3px rgb(var(--sb) / .22), 0 8px 18px -10px rgb(var(--sb)); transition: transform .12s; }
+.qp-tile::before { content: ""; position: absolute; inset: 3px; border: 1px solid rgb(var(--si) / .5); border-radius: 2px; pointer-events: none; }
 .qp-tile:active { transform: scale(.96); }
-.qp-disc { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 14px; font-size: 22px; color: #fff; box-shadow: 0 4px 10px rgb(0 0 0 / .22); }
-.qp-disc.g { background: linear-gradient(135deg, #FFD65A, #E8A317); color: #1B1410; }
-.qp-disc.j { background: linear-gradient(135deg, #2FC196, #0E7A5C); }
-.qp-disc.b { background: linear-gradient(135deg, #5C95E6, #1A4A94); }
-.qp-disc.r { background: linear-gradient(135deg, #F4664F, #B3261E); }
+.qp-vi { font-family: Anton, "Be Vietnam Pro", sans-serif; font-weight: 400; font-size: 11px; letter-spacing: .1em; color: rgb(var(--si) / .85); }
 
-/* city cards (phones only): illustrated, scroll sideways, the open city has a ring */
-.city-rail { position: relative; display: flex; gap: 12px; overflow-x: auto; margin: -18px -16px 0; padding: 8px 20px 16px; scroll-snap-type: x mandatory; scroll-padding-left: 20px; scrollbar-width: none; }
+/* city list (phones only): the same city cards as the desktop list, scrolling sideways */
+.city-rail { position: relative; display: flex; gap: 10px; overflow-x: auto; margin: 0 -1.25rem; padding: 2px 1.25rem 8px; scroll-snap-type: x mandatory; scroll-padding-left: 1.25rem; scrollbar-width: none; }
 .city-rail::-webkit-scrollbar { display: none; }
-.city-card { position: relative; flex: none; width: 148px; height: 172px; padding: 0; border: 0; border-radius: 20px; overflow: hidden; text-align: left; color: #fff; cursor: pointer;
-  scroll-snap-align: start; box-shadow: 0 12px 22px rgb(0 0 0 / .45); transition: transform .12s; }
-.city-card:active { transform: scale(.97); }
-.city-card[aria-pressed="true"] { box-shadow: 0 0 0 2.5px rgb(var(--ac-400)), 0 12px 22px rgb(0 0 0 / .45); }
-:root[data-theme="light"] .city-card { box-shadow: 0 12px 22px rgb(160 100 40 / .24); }
-:root[data-theme="light"] .city-card[aria-pressed="true"] { box-shadow: 0 0 0 2.5px rgb(196 38 28), 0 12px 22px rgb(160 100 40 / .24); }
-.city-card > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.city-card .shade { position: absolute; left: 0; right: 0; bottom: 0; height: 104px; background: linear-gradient(to top, rgb(14 9 7 / .9), rgb(14 9 7 / 0)); }
-.city-card .txt { position: absolute; left: 14px; right: 12px; bottom: 12px; display: block; }
+.city-rail > button { flex: none; width: 224px; scroll-snap-align: start; }
 @media (min-width: 560px) { .qp, .city-rail { display: none; } }
 
-/* floating tab bar on phones: a rounded glass pill above the bottom edge; the open tab gets a tinted capsule */
-@media (max-width: 767px) {
-  .m-nav { left: 12px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); height: 64px; padding: 6px; gap: 2px; border: 1px solid rgb(255 255 255 / .1);
-    border-radius: 26px; background-color: rgb(var(--bg-100) / .9); box-shadow: 0 14px 32px rgb(0 0 0 / .6); }
-  :root[data-theme="light"] .m-nav { background-color: rgb(255 255 255 / .94); border-color: rgb(234 223 200); box-shadow: 0 14px 30px rgb(160 100 40 / .26); }
-  .m-nav .tab-m { flex: 1 1 0; min-width: 0; justify-content: center; border-radius: 20px; }
-  .m-nav .tab-m.is-on { background: rgb(var(--st) / .15); }
-  .m-nav .tab-m.is-on::before { display: none; }
+/* phone hero: the painting stays visible. The red banner hangs over its top edge, the
+   description is dropped, and the search bar sits below the picture instead of on it. */
+@media (max-width: 559px) {
+  .hero { border-bottom: 0; }
+  .hero .hero-body { display: flex; flex-direction: column; min-height: 352px; padding: 14px 16px 14px; }
+  .hero .hero-paint { bottom: 76px; height: auto; }
+  .hero .hero-desc { display: none; }
+  .hero .banner-wrap { margin: 0 auto; }
+  .hero .hero-search { margin-top: auto; width: 100%; }
 }
